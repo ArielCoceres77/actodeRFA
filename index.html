@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acto Académico 2026 · RFA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1B4D3E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 /* VOICE: ceremonia formal, cálida y luminosa.  IDEA: el escudo RFA hecho luz: sol dorado que irradia sobre verde institucional.
    PICTURE: rayos de sol que giran lento detrás de cada escena; fotos grandes en marcos dorados.
@@ -277,6 +281,7 @@ body.playing .sb2{inset:0}
   <div><div class="t1">ACTO ACADÉMICO 2026</div><div class="t2">ISFD y T «República Federal de Alemania» · El Colorado</div></div>
   <div class="sp"></div>
   <div id="clock"></div>
+  <button class="hb" id="bInst" hidden>⬇ Instalar</button>
   <button class="hb" id="bPend">Datos pendientes <span class="n" id="nPend">0</span></button>
   <button class="hb" id="bLoc">Vista locutor</button>
   <button class="hb" id="bSnd">Efectos: no</button>
@@ -823,6 +828,11 @@ let idle;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idl
 const tick=()=>{$('#clock').textContent=new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})};tick();setInterval(tick,10000);
 Object.entries(VIDEOS).forEach(([k,V])=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{VOK[k]=true;updPend()};v.onerror=()=>{};v.src=V.archivo});
 
+/* instalación como app (funciona sin internet) */
+let INST=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;$('#bInst').hidden=false});
+$('#bInst').onclick=async()=>{if(!INST)return;INST.prompt();try{await INST.userChoice}catch(e){}INST=null;$('#bInst').hidden=true};
+addEventListener('appinstalled',()=>{$('#bInst').hidden=true;toast('Instalado: ya lo podés abrir sin internet')});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 $('#hudLogo').src=URLS.escudo;$('#menuLogo').innerHTML=escudo3d('escudo','min(36vh,40vw)');sndLbl();renderMenu();show('menu');updPend();
 }
 </script>

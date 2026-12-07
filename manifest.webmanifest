@@ -1,0 +1,16 @@
+{
+  "name": "Acto Académico 2026 · RFA",
+  "short_name": "Acto RFA 2026",
+  "description": "Programa del Acto Académico 2026 del ISFD y T «República Federal de Alemania», El Colorado, Formosa.",
+  "lang": "es-AR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "background_color": "#06110c",
+  "theme_color": "#1B4D3E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
