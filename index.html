@@ -163,6 +163,8 @@ body.idle .edge{opacity:0;pointer-events:none}
 /* marco de foto */
 .pic{position:relative;aspect-ratio:3/4;border-radius:6px;background:#0d261c}
 .pic img,.pic .av{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;display:block}
+.pic .av.sil{align-items:flex-end;background:radial-gradient(circle at 50% 38%,#3f8a6e,#1B4D3E 55%,#0d261c 100%)}
+.pic .av.sil svg{width:86%;height:auto;display:block}
 .pic .av{display:flex;align-items:center;justify-content:center;font:800 clamp(40px,6vh,90px) var(--fd);color:var(--o2);background:radial-gradient(circle at 50% 35%,#2a6b54,#0d261c 70%)}
 .pic::before{content:"";position:absolute;inset:-10px;border:1px solid rgba(201,162,39,.55);border-radius:10px}
 .pic::after{content:"";position:absolute;inset:0;border:2px solid var(--o);border-radius:6px;box-shadow:inset 0 -60px 60px -30px rgba(6,17,12,.35)}
@@ -634,7 +636,11 @@ function alumnos(c){
 }
 const fullName=s=>s.ap+(s.nb?', '+s.nb:'');
 const initials=s=>(((s.nb||'')[0]||'')+((s.ap.match(/[A-ZÁÉÍÓÚÑ]/)||[''])[0])).toUpperCase();
-const pic=(s,style='')=>`<div class="pic" ${style}>${s.img?`<img src="${s.img}" alt="${esc(fullName(s))}" decoding="async">`:`<div class="av">${esc(initials(s))}</div>`}</div>`;
+const MASC=['joaquin','juan','lucas','david','alex','guillermo','cristian','kevin','lisandro','ezequiel','alvaro','matias','esteban','nicolas','william','santiago','marcos','agustin','jose','luis'];
+const genero=s=>{if(s.g)return s.g;const n=(s.nb||'').split(' ')[0].normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(!n)return 'f';return MASC.includes(n)||!/[ae]$/.test(n)&&!/(ru|el|en|is|it|th|yn|on)$/.test(n)?'m':'f'};
+const SIL={f:`<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M60 22c-20 0-31 15-30 35 1 16-4 30-10 40 8 4 17 4 22 1-3 8-4 11-4 11h44s-1-3-4-11c5 3 14 3 22-1-6-10-11-24-10-40 1-20-10-35-30-35z" fill="#06140e"/><path d="M14 160c2-26 20-40 46-40s44 14 46 40z" fill="#06140e"/><ellipse cx="60" cy="66" rx="19" ry="23" fill="#0b2219"/></svg>`,
+ m:`<svg viewBox="0 0 120 160" aria-hidden="true"><path d="M38 52c0-20 10-30 22-30s22 10 22 30c0 2 0 4-1 6 2 1 3 4 2 7-1 4-3 5-5 5-3 13-10 21-18 21s-15-8-18-21c-2 0-4-1-5-5-1-3 0-6 2-7-1-2-1-4-1-6z" fill="#06140e"/><path d="M10 160c2-30 22-46 50-46s48 16 50 46z" fill="#06140e"/></svg>`};
+const pic=(s,style='')=>`<div class="pic" ${style}>${s.img?`<img src="${s.img}" alt="${esc(fullName(s))}" decoding="async">`:`<div class="av sil">${SIL[genero(s)]}</div>`}</div>`;
 
 const AR={escudo:'620/537',iacut:'620/517'};
 function escudo3d(k,w,delay=0){const L=16,dk=URLS[k+'_dark'];
@@ -789,7 +795,7 @@ const SCN={
           <div class="nb up" style="animation-delay:.5s">${esc(s.nb)} ${s.pend?'<span class="falta amb">a confirmar</span>':''}</div>
           <div class="line"></div>
           <div class="nx up" style="animation-delay:.7s">${nx.length?'A continuación: '+nx.map(x=>esc(fullName(x))).join(' · '):'Última egresada / último egresado de la carrera'}</div>
-          <div class="strip">${S.map((x,k)=>`<button data-k="${k}" class="${k===i?'on':k<i?'seen':''}" title="${esc(fullName(x))}">${x.img?`<img src="${x.img}" alt="">`:esc(initials(x))}</button>`).join('')}<button class="all" data-k="${S.length}">Ver todos</button></div></div></div>`;
+          <div class="strip">${S.map((x,k)=>`<button data-k="${k}" class="${k===i?'on':k<i?'seen':''}" title="${esc(fullName(x))}">${x.img?`<img src="${x.img}" alt="">`:SIL[genero(x)]}</button>`).join('')}<button class="all" data-k="${S.length}">Ver todos</button></div></div></div>`;
         box.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>jump(+b.dataset.k));
         setTimeout(chime,350);
       }}},
