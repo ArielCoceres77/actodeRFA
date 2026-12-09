@@ -200,7 +200,7 @@ body.idle .edge{opacity:0;pointer-events:none}
 .alist{list-style:none;columns:2;column-gap:4vw;font-size:clamp(15px,1.4vw,24px);line-height:1.55}
 .alist li{break-inside:avoid;padding:.35em 0 .35em 1.2em;position:relative}
 .alist li::before{content:"✦";position:absolute;left:0;color:var(--o2);font-size:.8em;top:.5em}
-.fbox{width:min(38vw,620px);text-align:center}
+.fbox{width:min(31vw,620px);text-align:center}
 .fbox h3{font-family:var(--fd);font-weight:700;font-size:clamp(18px,1.6vw,28px);color:var(--o2);margin:2vh 0 1.6vh}
 .fbox .who{font-size:clamp(15px,1.4vw,24px);line-height:1.55;white-space:pre-line}
 .flagmini{width:130px;height:82px;margin:0 auto;border-radius:3px;background:linear-gradient(#74ACDF 0 33.3%,#fff 33.3% 66.6%,#74ACDF 66.6%);position:relative;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -287,6 +287,14 @@ body.playing .sb2{inset:0}
 #glosa{position:fixed;left:7vw;right:7vw;bottom:13vh;z-index:35;padding:16px 24px;border-radius:12px;font-size:clamp(16px,1.35vw,24px);line-height:1.5;
   background:rgba(6,17,12,.94);border:1px solid var(--o);display:none}
 #glosa.show{display:block;animation:upin .5s both}
+#glosaTxt{white-space:pre-line;max-height:40vh;overflow:auto}
+.row5.rw{gap:1.6vw}.row5.rw .w{width:var(--cw)}
+.gtag{display:inline-block;margin-top:.5em;font-size:clamp(11px,.85vw,14px);letter-spacing:.12em;text-transform:uppercase;color:var(--o2);opacity:.85}
+.mdesc{max-width:min(80vw,1200px);text-align:center;font-size:clamp(16px,1.45vw,26px);line-height:1.45;opacity:.95}
+.mentrega{font-size:clamp(14px,1.15vw,20px);letter-spacing:.06em;opacity:.85}.mentrega b{color:var(--o2)}
+.promos{list-style:none;display:flex;flex-direction:column;gap:.7vh;font-size:clamp(14px,1.3vw,23px);text-align:center;max-width:min(86vw,1300px)}
+.promos li b{color:var(--o2)}
+.lema2{font-family:var(--fd);font-size:clamp(28px,3.4vw,64px);text-align:center}
 #glosa .lb{font-weight:700;font-size:11px;letter-spacing:.2em;color:var(--o2);margin-bottom:4px}
 
 /* modal */
@@ -368,7 +376,7 @@ body.playing .sb2{inset:0}
    Todo lo que hay que cambiar está acá: carreras, egresados, pasos y glosas.
    Los datos que faltan se cargan desde el botón «Datos pendientes».
    ===================================================================== */
-const INSTITUTO = 'Instituto Superior de Formación Docente y Técnica «República Federal de Alemania»';
+const INSTITUTO = 'Instituto Superior de Formación Docente Continua y Técnica «República Federal de Alemania»';
 const LUGAR = 'El Colorado · Formosa';
 const LEMA = '¡Todo a pulmón!';
 
@@ -378,26 +386,30 @@ const CARRERAS = {
     nombre: 'Trayecto Técnico Profesional Inicial — Auxiliar en Inteligencia Artificial',
     corto: 'Auxiliar en IA', c1: '#38BDF8', c2: '#7C3AED', logo: 'logo_ia',
     alumnos: [
-      ['ia_toloza_viviana', 'TOLOZA', 'Viviana'],
-      ['ia_baez_karen', 'BÁEZ', 'Karen'],
-      ['ia_britez_guadalupe', 'BRITEZ', 'Guadalupe'],
-      ['ia_dellamea_belen', 'DELLAMEA', 'Belén'],
-      ['ia_feldmann_andrea', 'FELDMANN', 'Andrea'],
-      ['ia_ramirez_juan', 'RAMÍREZ', 'Juan'],
-      ['ia_saade_david', 'SAADE', 'David'],
+      ['ia_toloza_viviana', 'TOLOZA', 'Viviana Soledad'],
+      ['ia_baez_karen', 'BÁEZ', 'Karen Abigail'],
+      ['ia_britez_guadalupe', 'BRITEZ', 'Guadalupe Araceli'],
+      ['ia_dellamea_belen', 'DELLAMEA', 'Belén María Eugenia'],
+      ['ia_feldmann_andrea', 'FELDMANN', 'Andrea Lorena'],
+      ['ia_ramirez_juan', 'RAMÍREZ', 'Juan Leonardo'],
+      ['ia_saade_david', 'SAADE', 'David Oscar'],
       ['ia_zabala_matias', 'ZABALA', 'Matías Alejandro'],
       ['ia_zamudio_agostina', 'ZAMUDIO', 'Agostina'],
-      ['ia_aguilera_david', 'AGUILERA', 'David'],
+      ['ia_aguilera_david', 'AGUILERA', 'David de Jesús'],
       ['ia_amadey_alex', 'AMADEY', 'Alex'],
-      ['ia_benitez_magali', 'BENÍTEZ', 'Magalí'],
+      ['ia_benitez_magali', 'BENÍTEZ', 'Silvina Magalí'],
       ['ia_colcombet_fernanda', 'COLCOMBET', 'Fernanda'],
-      ['ia_galli_mariel', 'GALLI', 'Mariel'],
+      ['ia_galli_mariel', 'GALLI', 'Marta Mariel'],
       ['ia_gutierrez_guadalupe', 'GUTIÉRREZ', 'Guadalupe'],
       ['ia_maldonado_cristian', 'MALDONADO', 'Cristian Leandro'],
-      ['ia_ocampo_guillermo', 'OCAMPO', 'Guillermo'],
+      ['ia_ocampo_guillermo', 'OCAMPO', 'Guillermo Simón'],
       ['ia_ojeda_belen', 'OJEDA KIBISH', 'Belén'],
-      ['ia_ramirez_lucas', 'RAMÍREZ', 'Lucas'],
+      ['ia_ramirez_lucas', 'RAMÍREZ', 'Lucas Emmanuel'],
       ['ia_rolon_maria', 'ROLÓN', 'María de los Ángeles'],
+      ['ia_fernandez_alejandra', 'FERNÁNDEZ', 'Alejandra Josefina'],
+      ['ia_acosta_melina', 'ACOSTA', 'Melina de los Ángeles'],
+      ['ia_vega_natalia', 'VEGA', 'Natalia Beatriz'],
+      ['ia_cardenas_elisandro', 'CÁRDENAS', 'Elisandro Emmanuel'],
     ],
   },
   tu: {
@@ -417,6 +429,7 @@ const CARRERAS = {
     ],
   },
   sw: {
+    promo: 'Sexta Promoción de Técnicos Superiores en Desarrollo de Software',
     leido: 'de la Tecnicatura Superior en Desarrollo de Software',
     nombre: 'Tecnicatura Superior en Desarrollo de Software',
     corto: 'Desarrollo de Software', c1: '#22D3EE', c2: '#6366F1',
@@ -446,6 +459,7 @@ const CARRERAS = {
     alumnos: [],
   },
   ag: {
+    promo: 'Primera Promoción de Técnicos Superiores en Gestión de la Producción Agropecuaria',
     leido: 'de la Tecnicatura Superior en Gestión de la Producción Agropecuaria',
     nombre: 'Tecnicatura Superior en Gestión de la Producción Agropecuaria',
     corto: 'Producción Agropecuaria', c1: '#84CC16', c2: '#C9A227',
@@ -460,6 +474,7 @@ const CARRERAS = {
     ],
   },
   ce: {
+    promo: 'Tercera Promoción de Profesores de Educación Superior en Ciencias de la Educación',
     leido: 'del Profesorado de Educación Superior en Ciencias de la Educación',
     nombre: 'Profesorado de Educación Superior en Ciencias de la Educación',
     corto: 'Ciencias de la Educación', c1: '#F472B6', c2: '#F59E0B',
@@ -469,6 +484,7 @@ const CARRERAS = {
     ],
   },
   le: {
+    promo: 'Cuadragésima Segunda Promoción de Profesores de Educación Secundaria en Lengua y Literatura',
     leido: 'del Profesorado de Educación Secundaria en Lengua y Literatura',
     nombre: 'Profesorado de Educación Secundaria en Lengua y Literatura',
     corto: 'Lengua y Literatura', c1: '#A78BFA', c2: '#F43F5E',
@@ -516,93 +532,145 @@ const VIDEOS = {
   emo1: { archivo: 'videos/emocional-acto-1.mp4', titulo: 'Video emocional · Primer acto',
     desc: 'Se arma con las fotos generales de Auxiliar en IA y de Turismo.' },
   emo2: { archivo: 'videos/emocional-acto-2.mp4', titulo: 'Video emocional · Segundo acto',
-    desc: 'Se arma con las fotos generales de Software, Agropecuaria, Alimentos, Ciencias de la Educación y Lengua y Literatura.' },
+    desc: 'Se arma con las fotos generales de Lengua y Literatura, Ciencias de la Educación, Software y Agropecuaria.' },
 };
 
-/* Glosas: se leen en voz alta. {CARRERA} se reemplaza por el nombre completo. */
+/* Glosas: se leen en voz alta. «L1:» y «L2:» marcan a cada locutor/a. */
 const G = {
-  apertura1: 'Buenas tardes. Les damos la más cordial bienvenida al Instituto Superior de Formación Docente y Técnica «República Federal de Alemania», de El Colorado, Formosa. Cada certificado que hoy se entrega se escribió clase a clase, con horas robadas al descanso, viajes, trabajo y familia. Damos inicio al Acto Académico 2026, en su primer acto, dedicado a las egresadas y los egresados del Trayecto Auxiliar en Inteligencia Artificial y del Trayecto en Asistente de Turismo, Recreación y Tiempo Libre.',
-  apertura2: 'Buenas noches. Les damos la más cordial bienvenida al Instituto Superior de Formación Docente y Técnica «República Federal de Alemania». Formar docentes y técnicos es sembrar en la propia tierra: lo que hoy celebramos va a dar frutos en las escuelas, en los campos, en las industrias y en los proyectos de toda nuestra provincia. Damos inicio al segundo acto del Acto Académico 2026.',
-  autoridades: 'Nos honran con su presencia las siguientes autoridades:',
+  // ----- Primer acto (IA y Turismo) -----
+  apertura1: 'L1: Buenas tardes. Les damos la más cordial bienvenida al Instituto Superior de Formación Docente Continua y Técnica «República Federal de Alemania», de El Colorado, Formosa.\n\nL2: Cada certificado que hoy se entrega se escribió clase a clase, con horas robadas al descanso, viajes, trabajo y familia, «Todo a pulmón». Damos inicio al primer acto del Acto Académico 2026, dedicado a las egresadas y los egresados del Trayecto Técnico Profesional Inicial Auxiliar en Inteligencia Artificial y del Trayecto Técnico Profesional en Asistente de Turismo, Recreación y Tiempo Libre.',
   ingreso: {
-    ia: 'Aprendieron a conversar con las máquinas sin perder de vista lo humano: la ética, la creatividad y la comunidad. Recibimos con un fuerte aplauso a las egresadas y los egresados del Trayecto Técnico Profesional Inicial Auxiliar en Inteligencia Artificial.',
-    tu: 'Aprendieron a mirar su lugar con ojos nuevos y a convertir el paisaje, la cultura y el encuentro en una invitación. Recibimos con un fuerte aplauso a las egresadas y los egresados del Trayecto Técnico Profesional en Asistente de Turismo, Recreación y Tiempo Libre.',
-    sw: 'Línea a línea, aprendieron a construir soluciones donde antes había problemas. Recibimos con un fuerte aplauso a las egresadas y los egresados de la Tecnicatura Superior en Desarrollo de Software.',
-    al: 'Ciencia, cuidado y oficio para que lo que llega a nuestra mesa sea seguro y de calidad. Recibimos con un fuerte aplauso a las egresadas y los egresados de la Tecnicatura en Alimentos.',
-    ag: 'Conocen el monte, el campo y el tiempo de la tierra, y saben que producir también es cuidar. Recibimos con un fuerte aplauso a las egresadas y los egresados de la Tecnicatura Superior en Gestión de la Producción Agropecuaria.',
-    ce: 'Eligieron pensar la educación desde su raíz, para transformarla. Recibimos con un fuerte aplauso a las egresadas y los egresados del Profesorado de Educación Superior en Ciencias de la Educación.',
-    le: 'Hicieron de la palabra su herramienta y de la lectura un modo de habitar el mundo. Recibimos con un fuerte aplauso a las egresadas y los egresados del Profesorado de Educación Secundaria en Lengua y Literatura.',
+    ia: 'L1: Aprendieron a conversar con las máquinas sin perder de vista lo humano: la ética, la creatividad y la comunidad. Recibimos con un fuerte aplauso a las egresadas y los egresados del Trayecto Técnico Profesional Inicial Auxiliar en Inteligencia Artificial.',
+    tu: 'L2: Aprendieron a mirar su lugar con ojos nuevos y a convertir el paisaje, la cultura y el encuentro en una invitación. Recibimos con un fuerte aplauso a las egresadas y los egresados del Trayecto Técnico Profesional en Asistente de Turismo, Recreación y Tiempo Libre.',
   },
-  banderas: 'Nuestras banderas guardan un vínculo directo con la historia; portarlas es un honor, un servicio y un compromiso con la patria. Recibimos con un fuerte aplauso a las Banderas de Ceremonia y a sus abanderados y escoltas.',
-  himno: 'Al unísono descansa la voz de un pueblo que, en libertad, anhela una melodía eterna. A continuación, entonaremos las estrofas del Himno Nacional Argentino.',
-  formosa: 'Sus colores son patria y sus atardeceres, un sello inmortal. Con un fuerte y orgulloso cantar, entonaremos la Marcha a Formosa.',
-  direccion: 'Quien conduce una institución acompaña cada trayecto desde su comienzo. A continuación, escucharemos las palabras de la Dirección del Instituto.',
-  discurso: 'Sus palabras fueron escritas con sacrificio, responsabilidad y perseverancia. A continuación, escucharemos el discurso en representación de las egresadas y los egresados {CARRERA}.',
-  cambio: 'Llega uno de los momentos más emotivos de la noche: las banderas pasan a nuevas manos. Se realiza el cambio de abanderados y escoltas de las Banderas de Ceremonia.',
-  retiro: 'Han presidido este acto, demostrando humildad y grandeza al mismo tiempo. Despedimos con un fuerte aplauso a las Banderas de Ceremonia y a sus abanderados.',
-  certificados: 'Ante la adversidad supieron levantarse e insistir, construyendo sus propios saberes hasta alcanzar la meta. Realizaremos la entrega de certificados a las egresadas y los egresados {CARRERA}. Pasan al frente, en grupos de cinco:',
-  menciones: 'Queremos hacer visible el reconocimiento a las virtudes de nuestras y nuestros estudiantes. Se realiza la entrega de menciones y medallas.',
-  video: 'Antes de despedirnos, les invitamos a mirar juntos un recorrido por estos años de estudio, de esfuerzo y de encuentro.',
-  cierre1: 'Agradecemos la presencia de las autoridades, de las familias y de toda la comunidad educativa. Damos así por finalizado el primer acto. Les esperamos a las 20 horas para el segundo acto. ¡Muchas gracias!',
-  cierre2: 'Agradecemos la presencia de las autoridades, de las familias y de toda la comunidad educativa. Damos así por finalizado el Acto Académico 2026, deseándoles a todas y a todos muy felices fiestas. ¡Muchas gracias y hasta el año que viene!',
+  discurso1: 'L1: Sus palabras fueron escritas con sacrificio, responsabilidad y perseverancia. A continuación, escucharemos el discurso en representación de las egresadas y los egresados {CARRERA}.',
+  certificados1: 'L2: Ante la adversidad supieron levantarse e insistir, construyendo sus propios saberes hasta alcanzar la meta. Realizaremos la entrega de certificados a las egresadas y los egresados {CARRERA}. Pasan al frente, en grupos de cinco:',
+  menciones1: 'L1: Queremos hacer visible el reconocimiento a las virtudes de nuestras y nuestros estudiantes. Se realiza la entrega de las Menciones Especiales 2026 del Trayecto Auxiliar en Inteligencia Artificial.',
+  video1: 'L2: Antes de despedirnos, les invitamos a mirar juntos un recorrido por estos meses de estudio, de esfuerzo y de encuentro.',
+  final1: 'L1: Agradecemos la presencia de las autoridades, de las familias y de toda la comunidad educativa. Damos así por finalizado el primer acto. Les esperamos a las 20 horas para el segundo acto.\n\n¡Muchas gracias!',
+
+  // ----- Compartidas (texto de las glosas oficiales del Acto Académico 2026) -----
+  autoridades: 'L1: Todo camino colectivo necesita manos que acompañen, decisiones que abran puertas y personas que asuman la responsabilidad de sostener un proyecto común. Una institución se construye con el compromiso cotidiano de quienes creen en la educación como posibilidad y como derecho. Agradecemos la presencia de las siguientes autoridades:',
+  salutaciones: 'L2: Las palabras de reconocimiento también son una forma de acompañar. Llegan desde otros espacios, recorren distancias y nos recuerdan que la tarea educativa nunca se realiza en soledad.\n\nDamos lectura a las salutaciones recibidas:',
+  banderas: 'L2: Hay símbolos que nos recuerdan que pertenecemos a una historia compartida. En ellos se reúnen las luchas, las esperanzas y los sueños de generaciones que imaginaron un futuro más justo y trabajaron para hacerlo posible.\n\nCon profundo respeto, recibimos a las Banderas de Ceremonias.\n\n[Primero la Bandera Provincial: abanderado/a y escoltas. Luego la Bandera Nacional: abanderado/a y escoltas.]',
+  himno: 'L1: Hay momentos en los que una comunidad necesita reconocerse en una misma voz. Nuestro Himno Nacional nos reúne en esa memoria compartida y renueva el compromiso con la libertad, la dignidad y la construcción de un destino común.\n\nInvitamos a los presentes a entonar las estrofas del Himno Nacional Argentino.',
+  formosa: 'L2: La formación que hoy celebramos también tiene raíces en esta tierra. En Formosa, en sus comunidades, en sus instituciones y en las personas que cada día trabajan para abrir oportunidades, se proyectan los saberes y las vocaciones de nuestros egresados.\n\nQue el conocimiento aprendido encuentre aquí un territorio donde crecer y ponerse al servicio de los demás. Unamos nuestras voces para entonar la Marcha Himno a Formosa.',
+  retiro: 'L2: Las Banderas han presidido este encuentro como testimonio de una historia que nos antecede y de un compromiso que continúa. Concluida su misión en esta ceremonia, se retiran llevando el respeto y el reconocimiento de todos los presentes.\n\nDespedimos, en primer lugar, a la Bandera Nacional y, a continuación, a la Bandera de la Provincia de Formosa. Acompañamos su retiro con el debido respeto.',
+  directora: 'L2: Una institución educativa es una obra que se construye entre muchas manos. En sus aulas conviven proyectos, preguntas, saberes y desafíos; en sus pasillos quedan las huellas de quienes enseñan, aprenden, acompañan y sostienen la tarea cotidiana.\n\nHoy despedimos a nuevas promociones, pero no despedimos el vínculo con esta casa. Quienes egresan se llevan una parte de su historia y dejan, a su vez, una marca en la memoria institucional.\n\nA continuación la Directora Lic. Mabel Pérez hará uso de la palabra.',
+
+  // ----- Segundo acto (glosas oficiales) -----
+  intro2: 'L1: Hay caminos que comienzan mucho antes de dar el primer paso. Comienzan en una pregunta, en una inquietud, en una palabra que nos nombra una posibilidad. Comienzan cuando alguien se anima a imaginar una vida distinta y decide ponerse en marcha.\n\nPero ningún viaje importante se recorre sin esfuerzo. Hay jornadas luminosas y otras en las que la cuesta parece interminable. Hay dudas, cansancio, responsabilidades que pesan, tiempos que se postergan y sueños que, aun así, se niegan a quedar en el camino.\n\nL2: La formación también es eso: aprender a avanzar con lo que somos y con lo que tenemos, «Todo a pulmón», como dice la famosa canción; descubrir que cada clase, cada lectura, cada práctica, cada examen y cada encuentro dejan una huella. Que el conocimiento no llega de una vez: se construye paso a paso, con preguntas, con trabajo y con la voluntad de volver a intentarlo.\n\nBuenas noches. El Instituto Superior de Formación Docente Continua y Técnica «República Federal de Alemania» les da la bienvenida a este Acto Académico 2026, una ceremonia en la que celebramos el trabajo, la perseverancia y los sueños hechos proyecto de vida. Hoy despedimos y reconocemos a las siguientes promociones de Tecnicaturas Superiores y Profesorados:\n\n• Cuadragésima Segunda Promoción de Profesores de Educación Secundaria en Lengua y Literatura.\n• Tercera Promoción de Profesores de Educación Superior en Ciencias de la Educación.\n• Sexta Promoción de Técnicos Superiores en Desarrollo de Software.\n• Primera Promoción de Técnicos Superiores en Gestión de la Producción Agropecuaria.',
+  presentacion2: 'L1: Hubo un primer día. Tal vez estuvo lleno de expectativas; tal vez también de incertidumbres. Cada persona llegó con una historia, con obligaciones, con proyectos y con una razón propia para comenzar.\n\nDespués vinieron las clases, los textos, los trabajos, las prácticas, las evaluaciones. Vinieron los encuentros que dejaron aprendizajes y los desafíos que obligaron a buscar nuevas respuestas. En ese recorrido, cada paso fue sumando experiencia al equipaje que se prepara siempre «Todo a pulmón».\n\nCon emoción y orgullo, recibimos a los nuevos profesores y técnicos del Instituto Superior de Formación Docente Continua y Técnica «República Federal de Alemania».\n\n[Se anuncian en grupos de seis.]',
+  cambio: 'L1: Toda representación es, al mismo tiempo, un reconocimiento y una responsabilidad. Portar una bandera significa llevar en alto los valores que nos identifican y comprender que el mérito también se expresa en el compromiso con los otros.\n\nPor sus méritos, actitudes y capacidades, nuevos estudiantes asumirán la responsabilidad de representar a nuestra institución y portar los emblemas durante el próximo ciclo lectivo.\n\nLa Secretaría Docente dará lectura a las disposiciones correspondientes para realizar el cambio de abanderados y escoltas que será efectuado por la Directora de la Institución Lic. Mabel Pérez.\n\n[Disposición y cambio de la Bandera Nacional. Luego, disposición y cambio de la Bandera Provincial.]',
+  tecnicos: 'L2: Quienes hoy egresan de las Tecnicaturas Superiores llevan consigo algo más que procedimientos y competencias: llevan la experiencia de haber puesto a prueba sus capacidades y la responsabilidad de seguir aprendiendo en un mundo que cambia constante y velozmente.\n\nEn representación de los egresados técnicos, invitamos a {QUIEN} a compartir unas palabras.',
+  docentes: 'L1: Enseñar es aceptar que el camino del conocimiento nunca se termina. Es preparar una palabra, escuchar una pregunta, volver sobre una explicación y descubrir que cada encuentro puede abrir una posibilidad.\n\nQuienes eligieron la docencia saben que no se trata solamente de llegar a una meta personal. Se trata de asumir una tarea profundamente humana: acompañar a otros en sus propios recorridos, ofrecer herramientas, despertar preguntas y confiar en que siempre es posible aprender.\n\nEn representación de los egresados de los Profesorados, {QUIEN} leerá las palabras de despedida.',
+  diplomas2: 'L1: Hay esfuerzos que no siempre se ven. Están en las horas de estudio, en las tareas realizadas después de una jornada de trabajo, en las prácticas, en las veces que hubo que empezar de nuevo y en la voluntad de sostener una meta aun cuando el cansancio invitaba a detenerse.\n\nEl diploma que hoy se entrega no contiene por sí solo todo ese recorrido. Pero lo representa. Es la constancia de una etapa cumplida y, al mismo tiempo, una puerta que se abre hacia nuevos desafíos. Los egresados recibirán sus certificados de culminación de estudios.',
+  coformadores: 'L1: Ninguna formación se completa en soledad. En el recorrido de quienes eligieron enseñar hubo aulas que abrieron sus puertas, docentes que compartieron su experiencia y equipos que acompañaron los primeros pasos en la tarea profesional.\n\nA los profesores coformadores, directivos, docentes, estudiantes y personal de las instituciones asociadas: gracias por ofrecer tiempo, saberes y confianza. Por hacer lugar a quienes estaban aprendiendo y por mostrar, en la experiencia cotidiana, que enseñar también es compartir el oficio.\n\nEl Instituto expresa su reconocimiento a todas las instituciones educativas que acompañaron los procesos de práctica y formación de nuestros futuros profesores.',
+  instituciones: 'L2: La formación técnica necesita encontrarse con los espacios donde el conocimiento se vuelve experiencia concreta. Necesita organizaciones que abran sus puertas, equipos que compartan sus prácticas y personas dispuestas a acompañar el aprendizaje.\n\nCada institución, organismo, empresa o emprendimiento que colaboró con nuestras propuestas de formación ayudó a ampliar horizontes y a acercar a los estudiantes a los desafíos reales de sus futuros ámbitos de trabajo.\n\nPor eso, expresamos nuestro agradecimiento a las instituciones y organizaciones que hicieron posible el desarrollo de prácticas profesionalizantes, experiencias formativas y proyectos compartidos.',
+  medallas: 'L1: Los gestos de acompañamiento también dejan huella y adquieren un valor especial cuando expresan el deseo de celebrar el esfuerzo de quienes hoy alcanzan esta meta.\n\nEl Instituto agradece profundamente a las autoridades e instituciones por su colaboración con las medallas que fueron entregadas a egresados distinguidos.',
+  cierre2: 'L1: Llegamos al final de este emotivo Acto.\n\nFlamantes técnicos superiores, no olviden el camino que los trajo hasta este momento. Que el cansancio no borre la alegría de lo conseguido «Todo a pulmón», que los obstáculos no apaguen la curiosidad y que cada nuevo desafío encuentre en ustedes la confianza necesaria para volver a empezar.\n\nA los nuevos profesores, que sus palabras enseñen, acompañen y despierten posibilidades. A los nuevos técnicos, que sus conocimientos se conviertan en respuestas, proyectos y oportunidades.\n\nA todos, que nunca pierdan la capacidad de aprender, de crear y de comprometerse con la comunidad.\n\nL2: Porque hay metas que se alcanzan con estudio, otras con paciencia, y algunas con una fuerza que nace muy adentro. Esta noche nos recuerda que los grandes logros se construyen paso a paso, con convicción y con todo lo que somos.\n\nA continuación compartimos un video de despedida a los egresados.',
+  final2: 'L2: ¡Felicitaciones a las promociones 2026! Que este cierre sea también el comienzo de nuevos caminos construidos a todo pulmón.\n\nMuchísimas gracias.',
 };
+
+/* Menciones Especiales 2026 · Auxiliar en IA (sin DNI en pantalla). k = clave de la foto. */
+const MENCIONES_IA = [
+  { t: 'Mejor compañero', d: 'Por su solidaridad, su generosidad y su espíritu de colaboración con el grupo a lo largo del ciclo lectivo 2026.',
+    p: [['ia_ramirez_lucas', 'Lucas Emmanuel Ramírez']], e: 'René Gutiérrez' },
+  { t: 'Formosa Hackathon 2026', d: 'Por su participación en el «Formosa Hackathon 2026», en representación del Trayecto, aportando creatividad, trabajo en equipo e innovación tecnológica.',
+    p: [['ia_ramirez_juan', 'Juan Leonardo Ramírez'], ['ia_dellamea_belen', 'Belén María Eugenia Dellamea'], ['ia_baez_karen', 'Karen Abigail Báez'], ['ia_ramirez_lucas', 'Lucas Emmanuel Ramírez'], ['ia_ocampo_guillermo', 'Guillermo Simón Ocampo'], ['ia_saade_david', 'David Oscar Saade']],
+    e: 'Profesores Iván Bogdanic y José Luis Méndez' },
+  { t: 'Esfuerzo y dedicación', d: 'Por la constancia y el compromiso que sostuvieron con su formación a lo largo del ciclo lectivo 2026.',
+    p: [['ia_britez_guadalupe', 'Guadalupe Araceli Britez'], ['ia_galli_mariel', 'Marta Mariel Galli'], ['ia_aguilera_david', 'David de Jesús Aguilera'], ['ia_ocampo_guillermo', 'Guillermo Simón Ocampo'], ['ia_dellamea_belen', 'Belén María Eugenia Dellamea']],
+    e: 'Profesor Ariel Cóceres' },
+  { t: 'Proyectos educativos', d: 'Por el desarrollo de proyectos educativos con inteligencia artificial que aportan innovación y compromiso a la comunidad educativa.',
+    p: [['ia_fernandez_alejandra', 'Alejandra Josefina Fernández'], ['ia_acosta_melina', 'Melina de los Ángeles Acosta'], ['ia_benitez_magali', 'Silvina Magalí Benítez'], ['ia_feldmann_andrea', 'Andrea Lorena Feldmann'], ['ia_toloza_viviana', 'Viviana Soledad Toloza'], ['ia_vega_natalia', 'Natalia Beatriz Vega'], ['ia_cardenas_elisandro', 'Elisandro Emmanuel Cárdenas']],
+    e: 'Profesora Mabel Pérez, delegada Nilda Feldman y profesora Emilce Kraczynski' },
+];
+
+const DIRECTORA = 'Lic. Mabel Pérez';
 
 function pasosDelActo(n) {
-  const cs = n === 1 ? ['ia', 'tu'] : ['sw', 'al', 'ag', 'ce', 'le'];
   const P = [];
-  P.push({ t: 'portada', titulo: 'Apertura del acto', glosa: G['apertura' + n] });
-  P.push({ t: 'autoridades', titulo: 'Autoridades presentes', glosa: G.autoridades });
-  cs.forEach(c => P.push({ t: 'ingreso', c, titulo: 'Ingreso de egresados', glosa: G.ingreso[c] }));
-  P.push({ t: 'banderas', modo: 'ingreso', titulo: 'Ingreso de las Banderas de Ceremonia', glosa: G.banderas });
-  P.push({ t: 'video', v: 'himno', titulo: 'Himno Nacional Argentino', glosa: G.himno });
-  P.push({ t: 'video', v: 'formosa', titulo: 'Marcha a Formosa', glosa: G.formosa });
-  P.push({ t: 'discurso', quien: 'direccion', titulo: 'Palabras de la Dirección', glosa: G.direccion });
-  cs.forEach(c => P.push({ t: 'discurso', c, quien: 'disc_' + c, titulo: 'Discurso de egresados', glosa: G.discurso }));
-  if (n === 2) P.push({ t: 'cambio', titulo: 'Cambio de abanderados', glosa: G.cambio });
-  P.push({ t: 'banderas', modo: 'retiro', titulo: 'Retiro de las Banderas de Ceremonia', glosa: G.retiro });
-  cs.forEach(c => P.push({ t: 'certificados', c, titulo: 'Entrega de certificados', glosa: G.certificados }));
-  P.push({ t: 'menciones', titulo: 'Menciones y medallas', glosa: G.menciones });
-  P.push({ t: 'video', v: 'emo' + n, titulo: 'Video emocional', glosa: G.video });
-  P.push({ t: 'cierre', titulo: 'Cierre del acto', glosa: G['cierre' + n] });
+  if (n === 1) {
+    P.push({ t: 'portada', titulo: 'Apertura del acto', glosa: G.apertura1 });
+    P.push({ t: 'autoridades', titulo: 'Presentación de autoridades', glosa: G.autoridades });
+    P.push({ t: 'lista', k: 'salut1', titulo: 'Salutaciones', glosa: G.salutaciones, vacio: 'Si hay salutaciones, cargalas en «Datos pendientes».' });
+    ['ia', 'tu'].forEach(c => P.push({ t: 'ingreso', c, titulo: 'Ingreso de egresados', glosa: G.ingreso[c] }));
+    P.push({ t: 'banderas', modo: 'ingreso', titulo: 'Entrada de las Banderas de Ceremonias', glosa: G.banderas });
+    P.push({ t: 'video', v: 'himno', titulo: 'Himno Nacional Argentino', glosa: G.himno });
+    P.push({ t: 'video', v: 'formosa', titulo: 'Marcha Himno a Formosa', glosa: G.formosa });
+    ['ia', 'tu'].forEach(c => P.push({ t: 'discurso', c, quien: 'disc_' + c, titulo: 'Palabras de egresados', glosa: G.discurso1 }));
+    P.push({ t: 'banderas', modo: 'retiro', titulo: 'Retiro de las Banderas de Ceremonias', glosa: G.retiro });
+    ['ia', 'tu'].forEach(c => P.push({ t: 'certificados', cs: [c], c, titulo: 'Entrega de certificados', glosa: G.certificados1 }));
+    P.push({ t: 'menciones', titulo: 'Menciones especiales · IA', glosa: G.menciones1, lista: MENCIONES_IA });
+    P.push({ t: 'discurso', quien: 'directora', fijo: DIRECTORA, titulo: 'Palabras de la Directora', glosa: G.directora });
+    P.push({ t: 'video', v: 'emo1', titulo: 'Video de despedida', glosa: G.video1 });
+    P.push({ t: 'cierre', titulo: 'Cierre', glosa: G.final1 });
+  } else {
+    const cs = ['le', 'ce', 'sw', 'ag'];
+    P.push({ t: 'portada', titulo: 'Introducción', glosa: G.intro2 });
+    P.push({ t: 'autoridades', titulo: 'Presentación de autoridades', glosa: G.autoridades });
+    P.push({ t: 'lista', k: 'salut2', titulo: 'Salutaciones', glosa: G.salutaciones, vacio: 'Cargá las salutaciones recibidas en «Datos pendientes» (ordenadas según jerarquía institucional).' });
+    P.push({ t: 'presentacion', cs, n: 6, titulo: 'Presentación de los egresados', glosa: G.presentacion2 });
+    P.push({ t: 'banderas', modo: 'ingreso', titulo: 'Entrada de las Banderas de Ceremonias', glosa: G.banderas });
+    P.push({ t: 'video', v: 'himno', titulo: 'Himno Nacional Argentino', glosa: G.himno });
+    P.push({ t: 'video', v: 'formosa', titulo: 'Marcha Himno a Formosa', glosa: G.formosa });
+    P.push({ t: 'cambio', titulo: 'Cambio de abanderados', glosa: G.cambio });
+    P.push({ t: 'discurso', quien: 'disc_tec', cs: ['sw', 'ag'], titulo: 'Palabras de egresado/a · Carreras técnicas', glosa: G.tecnicos });
+    P.push({ t: 'discurso', quien: 'disc_doc', cs: ['le', 'ce'], titulo: 'Palabras de egresado/a · Carreras docentes', glosa: G.docentes });
+    P.push({ t: 'banderas', modo: 'retiro', titulo: 'Retiro de las Banderas de Ceremonias', glosa: G.retiro });
+    P.push({ t: 'certificados', cs, titulo: 'Entrega de diplomas y reconocimientos', glosa: G.diplomas2 });
+    P.push({ t: 'lista', k: 'coform', titulo: 'Reconocimiento a docentes coformadores y escuelas asociadas', glosa: G.coformadores, lema: 'Gracias por abrir las aulas', opcional: true });
+    P.push({ t: 'lista', k: 'instit', titulo: 'Reconocimiento a instituciones y organismos colaboradores', glosa: G.instituciones, lema: 'Gracias por abrir las puertas', opcional: true });
+    P.push({ t: 'lista', k: 'medallas2', titulo: 'Agradecimientos por medallas', glosa: G.medallas, lema: 'Gracias a autoridades e instituciones', opcional: true });
+    P.push({ t: 'discurso', quien: 'directora', fijo: DIRECTORA, titulo: 'Palabras de la Directora', glosa: G.directora });
+    P.push({ t: 'lista', k: '', titulo: 'Cierre', glosa: G.cierre2, lema: '«Todo a pulmón»', opcional: true });
+    P.push({ t: 'video', v: 'emo2', titulo: 'Video de despedida a los egresados', glosa: 'L2: Compartimos un video de despedida a los egresados.' });
+    P.push({ t: 'cierre', titulo: '¡Felicitaciones, promociones 2026!', glosa: G.final2 });
+  }
   return P;
 }
 
 const ACTOS = [
   { n: 1, nombre: 'Primer acto', hora: '18:00', carreras: ['ia', 'tu'], pasos: pasosDelActo(1) },
-  { n: 2, nombre: 'Segundo acto', hora: '20:00', carreras: ['sw', 'al', 'ag', 'ce', 'le'], pasos: pasosDelActo(2) },
+  { n: 2, nombre: 'Segundo acto', hora: '20:00', fecha: 'Viernes 11 de diciembre', carreras: ['le', 'ce', 'sw', 'ag'], pasos: pasosDelActo(2) },
 ];
 
 /* Campos de «Datos pendientes» (se guardan en este navegador). */
 const PENDIENTES = [
   { g: 'Ambos actos', k: 'autoridades', l: 'Autoridades presentes (una por línea)', area: 1 },
-  { g: 'Ambos actos', k: 'direccion', l: 'Director/a que da las palabras (nombre y cargo)' },
-  { g: 'Primer acto', k: 'disc_ia', l: 'Discurso de egresados — Auxiliar en IA (quién lo lee)' },
-  { g: 'Primer acto', k: 'disc_tu', l: 'Discurso de egresados — Turismo (quién lo lee)' },
-  { g: 'Primer acto', k: 'b1_nac', l: 'Bandera Nacional: abanderado/a y escoltas' },
+  { g: 'Primer acto', k: 'salut1', l: 'Salutaciones recibidas (una por línea)', area: 1, opc: 1 },
   { g: 'Primer acto', k: 'b1_prov', l: 'Bandera Provincial: abanderado/a y escoltas' },
-  { g: 'Primer acto', k: 'men1', l: 'Menciones y medallas (una por línea: mención — egresado/a — entrega)', area: 1, opc: 1 },
-  { g: 'Segundo acto', k: 'disc_sw', l: 'Discurso de egresados — Software' },
-  { g: 'Segundo acto', k: 'disc_al', l: 'Discurso de egresados — Alimentos' },
-  { g: 'Segundo acto', k: 'disc_ag', l: 'Discurso de egresados — Producción Agropecuaria' },
-  { g: 'Segundo acto', k: 'disc_ce', l: 'Discurso de egresados — Ciencias de la Educación' },
-  { g: 'Segundo acto', k: 'disc_le', l: 'Discurso de egresados — Lengua y Literatura' },
-  { g: 'Segundo acto', k: 'b2_nac', l: 'Bandera Nacional al ingresar: abanderado/a y escoltas' },
-  { g: 'Segundo acto', k: 'b2_prov', l: 'Bandera Provincial al ingresar: abanderado/a y escoltas' },
+  { g: 'Primer acto', k: 'b1_nac', l: 'Bandera Nacional: abanderado/a y escoltas' },
+  { g: 'Primer acto', k: 'disc_ia', l: 'Palabras de egresados — Auxiliar en IA (quién lee)' },
+  { g: 'Primer acto', k: 'disc_tu', l: 'Palabras de egresados — Turismo (quién lee)' },
+  { g: 'Segundo acto', k: 'salut2', l: 'Salutaciones recibidas (una por línea, según jerarquía)', area: 1 },
+  { g: 'Segundo acto', k: 'b2_prov', l: 'Bandera Provincial: abanderado/a y escoltas (y si es estudiante o egresado/a)' },
+  { g: 'Segundo acto', k: 'b2_nac', l: 'Bandera Nacional: abanderado/a y escoltas (y si es estudiante o egresado/a)' },
+  { g: 'Segundo acto', k: 'disc_tec', l: 'Palabras de egresado/a de las carreras técnicas (quién lee)' },
+  { g: 'Segundo acto', k: 'disc_doc', l: 'Palabras de egresado/a de los Profesorados (quién lee)' },
+  { g: 'Segundo acto', k: 'coform', l: 'Escuelas asociadas y docentes coformadores (una por línea)', area: 1, opc: 1 },
+  { g: 'Segundo acto', k: 'instit', l: 'Instituciones y organismos colaboradores (una por línea)', area: 1, opc: 1 },
+  { g: 'Segundo acto', k: 'medallas2', l: 'Medallas: autoridad o institución que la otorga (una por línea)', area: 1, opc: 1 },
   { g: 'Cambio de abanderados', k: 'cam_nac_sal', l: 'Bandera Nacional — SALIENTES (abanderado/a, 1.er escolta, 2.º escolta)', area: 1 },
   { g: 'Cambio de abanderados', k: 'cam_nac_ent', l: 'Bandera Nacional — ENTRANTES (abanderado/a, 1.er escolta, 2.º escolta)', area: 1 },
   { g: 'Cambio de abanderados', k: 'cam_prov_sal', l: 'Bandera Provincial — SALIENTES', area: 1 },
   { g: 'Cambio de abanderados', k: 'cam_prov_ent', l: 'Bandera Provincial — ENTRANTES', area: 1 },
-  { g: 'Segundo acto', k: 'men2', l: 'Menciones y medallas (una por línea)', area: 1, opc: 1 },
   { g: 'Videos', k: 'dur_himno', l: 'Duración del Himno Nacional (para el video)' },
-  { g: 'Videos', k: 'dur_formosa', l: 'Duración de la Marcha a Formosa (para el video)' },
+  { g: 'Videos', k: 'dur_formosa', l: 'Duración de la Marcha Himno a Formosa (para el video)' },
   { g: 'Egresados', k: 'stu:tu_alvaredo_nancy', l: 'Turismo: confirmar «APELLIDO, Nombre» de Nancy', def: 'ALVAREDO, Nancy' },
   { g: 'Egresados', k: 'stu:sw_fleitas', l: 'Software: «APELLIDO, Nombre» de FLEITAS' },
+  { g: 'Egresados', k: 'stu:sw_spindola_dalila', l: 'Software: confirmar «SPÍNDOLA, Dalila»', def: 'SPÍNDOLA, Dalila' },
   { g: 'Egresados', k: 'stu:ce_yami', l: 'Ciencias de la Educación: confirmar «SANCHES, Roxana» («Yami»)', def: 'SANCHES, Roxana' },
   { g: 'Egresados', k: 'stu:le_lengua_nueva', l: 'Lengua: «APELLIDO, Nombre» de la foto sin nombre' },
-  { g: 'Egresados', k: 'stu:sw_spindola_dalila', l: 'Software: confirmar «SPÍNDOLA, Dalila»', def: 'SPÍNDOLA, Dalila' },
-  { g: 'Egresados', k: 'extra:al', l: 'Alimentos: egresados (uno por línea, «APELLIDO, Nombre»)', area: 1 },
-  { g: 'Egresados', k: 'extra:ce', l: 'Ciencias de la Educación: otros egresados sin foto (uno por línea)', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:ia', l: 'Auxiliar en IA: egresados que faltan (uno por línea, «APELLIDO, Nombre»)', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:tu', l: 'Turismo: egresados que faltan', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:le', l: 'Lengua y Literatura: egresados que faltan', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:ce', l: 'Ciencias de la Educación: egresados que faltan', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:sw', l: 'Software: egresados que faltan', area: 1, opc: 1 },
+  { g: 'Egresados', k: 'extra:ag', l: 'Agropecuaria: egresados que faltan', area: 1, opc: 1 },
 ];
+
 
 </script>
 <script>
@@ -634,6 +702,10 @@ function alumnos(c){
   pv('extra:'+c).split('\n').map(x=>x.trim()).filter(Boolean).forEach((l,i)=>{const p=l.split(',');out.push({k:'x'+c+i,ap:p[0].trim().toUpperCase(),nb:(p[1]||'').trim(),img:null})});
   return out.sort((x,y)=>x.ap.localeCompare(y.ap,'es')||x.nb.localeCompare(y.nb,'es'));
 }
+/* egresados de uno o varios trayectos, con la carrera marcada */
+const grupoAl=p=>p.cs?p.cs.flatMap(c=>alumnos(c).map(s=>({...s,c}))):alumnos(p.c).map(s=>({...s,c:p.c}));
+/* grupos de n, sin mezclar carreras */
+const enGrupos=(p,n)=>{const G=[];(p.cs||[p.c]).forEach(c=>{const S=alumnos(c);for(let i=0;i<S.length;i+=n)G.push({c,S:S.slice(i,i+n),de:i})});return G};
 const fullName=s=>s.ap+(s.nb?', '+s.nb:'');
 const initials=s=>(((s.nb||'')[0]||'')+((s.ap.match(/[A-ZÁÉÍÓÚÑ]/)||[''])[0])).toUpperCase();
 const MASC=['joaquin','juan','lucas','david','alex','guillermo','cristian','kevin','lisandro','ezequiel','alvaro','matias','esteban','nicolas','william','santiago','marcos','agustin','jose','luis'];
@@ -661,7 +733,7 @@ const ICO={portada:'<path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-
   certificados:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M7 8h10M7 11h6"/><circle cx="16" cy="17" r="3"/><path d="M14.5 19.5L14 23l2-1 2 1-.5-3.5"/>',
   menciones:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',cierre:'<path d="M12 21s-8-5-8-11a5 5 0 019-3 5 5 0 019 3c0 6-8 11-8 11z"/>'};
 const icon=(k,c='')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||ICO.portada}</svg>`;
-const iconOf=p=>p.t==='video'?(p.v==='himno'||p.v==='formosa'?'himno':'video'):p.t;
+const iconOf=p=>p.t==='video'?(p.v==='himno'||p.v==='formosa'?'himno':'video'):p.t==='presentacion'?'ingreso':p.t==='lista'?(p.k===''?'cierre':p.k==='medallas2'?'menciones':'autoridades'):p.t;
 const FSA=`<svg viewBox="0 0 504 324" preserveAspectRatio="none" aria-label="Bandera de Formosa"><rect width="504" height="324" fill="#86B6EE"/>
   <g fill="#1F6B2C">${Array.from({length:16},(_,i)=>`<path transform="translate(${6+i*31} 90)" d="M0 0H15L23 10L15 20H0L8 10Z"/>`).join('')}</g>
   <path d="M285 0H443L368 318Z" fill="#fff"/>
@@ -692,15 +764,15 @@ function renderMenu(){
 }
 function goMenu(){swoosh();sweep();show('menu');updLocutor()}
 
-function stepSub(p){if(p.c)return CARRERAS[p.c].corto;if(p.t==='portada')return ACTOS[ST.act-1].hora+' h';if(p.t==='video'&&VIDEOS[p.v].titulo!==p.titulo)return VIDEOS[p.v].titulo;return ''}
+function stepSub(p){if(p.c)return CARRERAS[p.c].corto;if(p.cs)return p.cs.map(c=>CARRERAS[c].corto).join(' · ');if(p.t==='portada')return ACTOS[ST.act-1].hora+' h';if(p.t==='video'&&VIDEOS[p.v].titulo!==p.titulo)return VIDEOS[p.v].titulo;return ''}
 function stepMissing(p){
   if(p.t==='video')return videoOk(p.v)?'':'Falta realizar';
-  if(p.t==='ingreso'||p.t==='certificados'){const a=alumnos(p.c);return !a.length?'Falta información':a.some(s=>s.pend)?'Datos a confirmar':''}
-  if(p.t==='discurso')return pv(p.quien)?'':'Falta información';
+  if(p.t==='ingreso'||p.t==='certificados'||p.t==='presentacion'){const a=grupoAl(p);return !a.length?'Falta información':a.some(s=>s.pend)?'Datos a confirmar':''}
+  if(p.t==='discurso')return p.fijo||pv(p.quien)?'':'Falta información';
+  if(p.t==='lista')return !p.k||pv(p.k)?'':p.opcional?'Si corresponde':'Falta información';
   if(p.t==='autoridades')return pv('autoridades')?'':'Falta información';
   if(p.t==='cambio')return ['cam_nac_sal','cam_nac_ent','cam_prov_sal','cam_prov_ent'].every(pv)?'':'Falta información';
   if(p.t==='banderas'&&p.modo==='ingreso')return pv('b'+ST.act+'_nac')&&pv('b'+ST.act+'_prov')?'':'Falta información';
-  if(p.t==='menciones')return pv('men'+ST.act)?'':'Si corresponde';
   return '';
 }
 function renderRail(){
@@ -739,7 +811,7 @@ function selStep(i){
 function openStep(i,atEnd){
   const A=ACTOS[ST.act-1];ST.step=i;ST.sel=i;store.set('sel'+ST.act,i);
   const p=A.pasos[i],C=p.c?CARRERAS[p.c]:null;
-  if(p.c)preload(alumnos(p.c).map(s=>s.k));
+  if(p.c||p.cs)preload(grupoAl(p).map(s=>s.k));
   ST.scene=SCN[p.t](p,$('#scene'),C)||{};ST.subs=ST.scene.subs||1;ST.sub=0;
   swoosh();sweep();show('scene');
   $('#cBackT').textContent='Pasos';$('#cStep').textContent=i<A.pasos.length-1?'Siguiente paso ⟶':'Terminar ⟶';
@@ -772,13 +844,26 @@ const head=(p,C)=>`<div class="sh up"><div class="kick">${ACTOS[ST.act-1].nombre
   <div class="title gold">${esc(C?C.corto:p.titulo)}</div>${C?`<div class="sub">${esc(C.nombre)}</div>`:''}</div>`;
 const sinDatos=(t)=>`<div class="sb2"><div class="center"><span class="falta big">${t}</span></div></div>`;
 
+function grupos(p,el,C,n,kick){const G=enGrupos(p,n),tot=grupoAl(p).length;
+  if(!G.length){el.innerHTML=head(p,C)+sinDatos('Falta información · lista de egresados');return{}}
+  const multi=!!(p.cs&&p.cs.length>1);
+  el.innerHTML=head(p,C)+`<div class="sb2"><div class="cert" id="cert"></div></div>`;
+  return{subs:G.length,auto:n===6?8000:10000,label:g=>`GRUPO ${g+1} DE ${G.length}`+(multi?' · '+CARRERAS[G[g].c].corto.toUpperCase():''),
+    go(g){const X=G[g],K=CARRERAS[X.c],cw=`min(${(86/Math.max(5,X.S.length)).toFixed(1)}vw,${n===6?40:46}vh)`;
+      if(multi){el.querySelector('.sh .title').textContent=K.corto;let sb=el.querySelector('.sh .sub');if(!sb){sb=document.createElement('div');sb.className='sub';el.querySelector('.sh').appendChild(sb)}sb.textContent=K.promo||K.nombre}
+      el.querySelector('#cert').innerHTML=`<div class="kick">${kick} · grupo ${g+1} de ${G.length}</div>
+      <div class="row5 rw" style="--cw:${cw}">${X.S.map((s,k)=>`<div class="w up" style="animation-delay:${(k*.12).toFixed(2)}s"><div class="k">${String(X.de+k+1).padStart(2,'0')}</div>${pic(s)}
+        <b class="gold">${esc(s.ap)}</b><span>${esc(s.nb)}</span>${s.pend?'<span class="falta amb" style="margin-top:6px">a confirmar</span>':''}</div>`).join('')}</div>
+      <div class="pips">${G.map((x,k)=>`<i data-k="${k}" title="${esc(CARRERAS[x.c].corto)} · grupo ${k+1}" class="${k===g?'on':''}"></i>`).join('')}</div>`;
+      el.querySelectorAll('.pips i').forEach(b=>b.onclick=()=>jump(+b.dataset.k));setTimeout(chime,300)}}}
 const SCN={
   portada(p,el){const A=ACTOS[ST.act-1];
     el.innerHTML=`<div class="cover"><div class="logos up">${escudo3d('escudo','min(38vh,40vw)')}${A.n===1?escudo3d('iacut','min(24vh,26vw)',-3):''}</div>
       <div class="kick up" style="animation-delay:.15s">ISFD y T «República Federal de Alemania» · ${LUGAR}</div>
       <h1 class="title gold up" style="animation-delay:.25s">Acto Académico 2026</h1>
       <div class="lema up" style="animation-delay:.35s">${LEMA} · ${A.nombre} · ${A.hora} h</div>
-      <div class="chips up" style="animation-delay:.45s">${A.carreras.map(c=>`<span>${esc(CARRERAS[c].corto)}</span>`).join('')}</div></div>`},
+      ${A.n===2?`<ul class="promos up" style="animation-delay:.45s">${A.carreras.map(c=>`<li><b>✦</b> ${esc(CARRERAS[c].promo||CARRERAS[c].nombre)}</li>`).join('')}</ul>`
+        :`<div class="chips up" style="animation-delay:.45s">${A.carreras.map(c=>`<span>${esc(CARRERAS[c].corto)}</span>`).join('')}</div>`}</div>`},
   autoridades(p,el){const L=pv('autoridades').split('\n').map(s=>s.trim()).filter(Boolean);
     el.innerHTML=head(p)+(L.length?`<div class="sb2"><div class="center"><div class="panel up" style="width:min(84vw,1300px)"><ul class="alist">${L.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div></div>`
       :sinDatos('Falta información · cargá las autoridades en «Datos pendientes»'))},
@@ -799,29 +884,36 @@ const SCN={
         box.querySelectorAll('.strip button').forEach(b=>b.onclick=()=>jump(+b.dataset.k));
         setTimeout(chime,350);
       }}},
-  certificados(p,el,C){const S=alumnos(p.c);
-    if(!S.length){el.innerHTML=head(p,C)+sinDatos('Falta información · lista de egresados');return{}}
-    const G5=[];for(let i=0;i<S.length;i+=5)G5.push(S.slice(i,i+5));
-    el.innerHTML=head(p,C)+`<div class="sb2"><div class="cert" id="cert"></div></div>`;
-    return{subs:G5.length,auto:10000,label:g=>`GRUPO ${g+1} DE ${G5.length}`,
-      go(g){el.querySelector('#cert').innerHTML=`<div class="kick">Entrega de certificados · grupo ${g+1} de ${G5.length}</div>
-        <div class="row5">${G5[g].map((s,k)=>`<div class="w up" style="animation-delay:${(k*.12).toFixed(2)}s"><div class="k">${String(g*5+k+1).padStart(2,'0')}</div>${pic(s)}
-          <b class="gold">${esc(s.ap)}</b><span>${esc(s.nb)}</span>${s.pend?'<span class="falta amb" style="margin-top:6px">a confirmar</span>':''}</div>`).join('')}</div>
-        <div class="pips">${G5.map((_,k)=>`<i data-k="${k}" title="Grupo ${k+1}" class="${k===g?'on':''}"></i>`).join('')}</div>`;
-        el.querySelectorAll('.pips i').forEach(b=>b.onclick=()=>jump(+b.dataset.k));setTimeout(chime,300)}}},
+  certificados(p,el,C){return grupos(p,el,C,5,'Entrega de certificados')},
+  presentacion(p,el,C){return grupos(p,el,C,p.n||6,'Presentación de los egresados')},
+  lista(p,el){const L=p.k?pv(p.k).split('\n').map(s=>s.trim()).filter(Boolean):[];
+    el.innerHTML=head(p)+(L.length?`<div class="sb2"><div class="center"><div class="panel up" style="width:min(84vw,1300px)"><ul class="alist" ${L.length<7?'style="columns:1"':''}>${L.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div></div>`
+      :p.lema?`<div class="sb2"><div class="center" style="flex-direction:column;gap:4vh"><div class="up">${escudo3d('escudo','min(24vh,26vw)')}</div><div class="lema2 gold up" style="animation-delay:.2s">${esc(p.lema)}</div>
+        ${p.k?`<div class="note up" style="animation-delay:.35s;opacity:.6">${esc(p.vacio||'La lista se puede cargar en «Datos pendientes».')}</div>`:''}</div></div>`
+      :sinDatos(p.vacio||'Falta información'))},
   banderas(p,el){const a=ST.act,ret=p.modo==='retiro';
     const box=(t,v,f,d)=>`<div class="panel fbox up" style="animation-delay:${d}s">${f}<h3>${t}</h3><div class="who">${v?esc(v):ret?'<span style="opacity:.7">Abanderado/a y escoltas</span>':'<span class="falta">Falta información</span>'}</div></div>`;
-    el.innerHTML=head(p)+`<div class="sb2"><div class="center">${box('Bandera Nacional',pv('b'+a+'_nac'),'<div class="flagmini"></div>',0)}${box('Bandera Provincial',pv('b'+a+'_prov'),`<div class="fsa">${FSA}</div>`,.15)}</div></div>`},
+    const N=d=>box('Bandera Nacional',pv('b'+a+'_nac'),'<div class="flagmini"></div>',d),P=d=>box('Bandera Provincial',pv('b'+a+'_prov'),`<div class="fsa">${FSA}</div>`,d);
+    el.innerHTML=head(p)+`<div class="sb2"><div class="center">${ret?N(0)+P(.15):P(0)+N(.15)}</div></div>`},
   cambio(p,el){const col=(k,l)=>`<div class="col"><div class="lb">${l}</div>${pv(k)?esc(pv(k)):'<span class="falta">Falta información</span>'}</div>`;
-    const box=(t,s,e,f,d)=>`<div class="panel fbox up" style="width:min(44vw,700px);animation-delay:${d}s">${f}<h3>${t}</h3><div class="swap">${col(s,'SALIENTES')}<div class="ar">➜</div>${col(e,'ENTRANTES')}</div></div>`;
+    const box=(t,s,e,f,d)=>`<div class="panel fbox up" style="width:min(34vw,700px);animation-delay:${d}s">${f}<h3>${t}</h3><div class="swap">${col(s,'SALIENTES')}<div class="ar">➜</div>${col(e,'ENTRANTES')}</div></div>`;
     el.innerHTML=head(p)+`<div class="sb2"><div class="center">${box('Bandera Nacional','cam_nac_sal','cam_nac_ent','<div class="flagmini"></div>',0)}${box('Bandera Provincial','cam_prov_sal','cam_prov_ent',`<div class="fsa">${FSA}</div>`,.15)}</div></div>`},
-  discurso(p,el,C){const who=pv(p.quien);
+  discurso(p,el,C){const who=p.fijo||pv(p.quien);
     el.innerHTML=head(p,C)+`<div class="sb2"><div class="center" style="flex-direction:column;gap:5vh"><div class="mic up">${icon('discurso')}</div>
       <div class="speaker up" style="animation-delay:.2s">${who?`<span class="gold">${esc(who)}</span>`:'<span class="falta big">Falta información · ¿quién lee el discurso?</span>'}
-      <small>${p.quien==='direccion'?'Palabras de la Dirección del Instituto':'En representación de las egresadas y los egresados'}</small></div></div></div>`},
-  menciones(p,el){const L=pv('men'+ST.act).split('\n').map(s=>s.trim()).filter(Boolean);
-    el.innerHTML=head(p)+(L.length?`<div class="sb2"><div class="center"><div class="panel up" style="width:min(84vw,1300px)"><ul class="alist" style="columns:1">${L.map(a=>`<li>${esc(a)}</li>`).join('')}</ul></div></div></div>`
-      :sinDatos('Si este año hay menciones o medallas, cargalas en «Datos pendientes». Si no hay, pasá al paso siguiente.'))},
+      <small>${p.fijo?'Directora del Instituto':p.cs?'En representación de las egresadas y los egresados · '+p.cs.map(c=>CARRERAS[c].corto).join(' · '):'En representación de las egresadas y los egresados'}</small></div></div></div>`},
+  menciones(p,el){const M=p.lista||[],IA=alumnos('ia');
+    const st=([k,n])=>{const f=IA.find(s=>s.k===k);if(f)return{...f,full:n};const w=n.split(' ');return{k,ap:w.pop().toUpperCase(),nb:w.join(' '),img:URLS[k],full:n}};
+    if(!M.length){el.innerHTML=head(p)+sinDatos('Sin menciones cargadas');return{}}
+    el.innerHTML=head(p)+`<div class="sb2"><div class="cert" id="cert"></div></div>`;
+    return{subs:M.length,auto:12000,label:i=>`MENCIÓN ${i+1} DE ${M.length}`,
+      go(i){const m=M[i],P=m.p.map(st),cw=`min(${(86/Math.max(5,P.length)).toFixed(1)}vw,${P.length>5?34:42}vh)`;
+        el.querySelector('#cert').innerHTML=`<div class="kick">Mención especial ${i+1} de ${M.length}</div>
+        <div class="lema2 gold up">${esc(m.t)}</div><div class="mdesc up" style="animation-delay:.12s">${esc(m.d)}</div>
+        <div class="row5 rw" style="--cw:${cw}">${P.map((s,k)=>`<div class="w up" style="animation-delay:${(.2+k*.1).toFixed(2)}s">${pic(s)}<b class="gold">${esc(s.ap)}</b><span>${esc(s.nb)}</span></div>`).join('')}</div>
+        <div class="mentrega up" style="animation-delay:.5s">Entrega: <b>${esc(m.e)}</b></div>
+        <div class="pips">${M.map((x,k)=>`<i data-k="${k}" title="${esc(x.t)}" class="${k===i?'on':''}"></i>`).join('')}</div>`;
+        el.querySelectorAll('.pips i').forEach(b=>b.onclick=()=>jump(+b.dataset.k));setTimeout(chime,300)}}},
   video(p,el){const V=VIDEOS[p.v],dur=p.v==='himno'?pv('dur_himno'):p.v==='formosa'?pv('dur_formosa'):'';
     el.innerHTML=head(p)+`<div class="sb2"><div class="vf" id="vf"><video id="vid" playsinline preload="auto"></video><div class="ph">
       ${p.v==='himno'?`<div class="flag">${SOL}</div>`:p.v==='formosa'?`<div class="flag f2">${FSA}</div>`:''}<span class="falta big">Video pendiente · falta realizar</span><p>${esc(V.desc)}</p>
@@ -850,13 +942,13 @@ addEventListener('resize',()=>{const b=$('#scene #box');if(b&&b.querySelector('.
 
 /* ===== glosa y vista locutor ===== */
 let GLOSA_ON=false,LW=null;
-const glosaText=p=>(p.glosa||'').replace('{CARRERA}',p.c?CARRERAS[p.c].leido:'');
+const glosaText=p=>(p.glosa||'').replace('{CARRERA}',p.c?CARRERAS[p.c].leido:'').replace('{QUIEN}',pv(p.quien)||'……').replace(/^L([12]):\s*/gm,'LOCUTOR/A $1: ');
 function setGlosa(p){$('#glosaTxt').textContent=glosaText(p);$('#glosa').classList.toggle('show',GLOSA_ON&&ST.view!=='menu')}
 function openLocutor(){try{LW=window.open('','locutorRFA','width=980,height=760')}catch(e){LW=null}
   if(!LW){toast('Esta vista no deja abrir ventanas: usá el archivo HTML en la compu del acto, o el botón Glosa');return}
   LW.document.open();LW.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Locutor · Acto RFA 2026</title><style>
   body{margin:0;background:#0A1F17;color:#F4F1E8;font:21px/1.55 system-ui,sans-serif;padding:28px 36px}.k{font-size:13px;letter-spacing:.16em;color:#E9C860;text-transform:uppercase}
-  h1{font:700 30px Georgia,serif;margin:.2em 0 .6em}.g{font-size:27px;line-height:1.6;background:#123528;border-left:5px solid #C9A227;padding:18px 22px;border-radius:8px}
+  h1{font:700 30px Georgia,serif;margin:.2em 0 .6em}.g{white-space:pre-line;font-size:27px;line-height:1.6;background:#123528;border-left:5px solid #C9A227;padding:18px 22px;border-radius:8px}
   .x{margin-top:18px;font-size:23px;background:#0d2a20;border-left:5px solid #E9C860;padding:14px 20px;border-radius:8px;white-space:pre-line}.n{margin-top:22px;opacity:.65;font-size:17px}</style></head><body><div id="r"></div></body></html>`);
   LW.document.close();updLocutor()}
 function updLocutor(){if(!LW||LW.closed)return;const r=LW.document.getElementById('r');if(!r)return;
@@ -864,12 +956,14 @@ function updLocutor(){if(!LW||LW.closed)return;const r=LW.document.getElementByI
   const A=ACTOS[ST.act-1],i=ST.view==='scene'?ST.step:ST.sel,p=A.pasos[i],nx=A.pasos[i+1];let x='';
   if(ST.view==='scene'){
     if(p.t==='ingreso'){const S=alumnos(p.c);x=ST.sub<S.length?`Nombrar ahora (${ST.sub+1}/${S.length}): ${fullName(S[ST.sub])}${S[ST.sub+1]?'\nSigue: '+fullName(S[ST.sub+1]):''}`:'Promoción completa en pantalla.'}
-    if(p.t==='certificados'){const S=alumnos(p.c);x=`Grupo ${ST.sub+1}:\n`+S.slice(ST.sub*5,ST.sub*5+5).map((s,k)=>`${ST.sub*5+k+1}. ${fullName(s)}`).join('\n')}
-    if(p.t==='discurso')x=pv(p.quien)?'Lee: '+pv(p.quien):'⚠ Falta cargar quién lee';
+    if(p.t==='certificados'||p.t==='presentacion'){const X=enGrupos(p,p.t==='certificados'?5:(p.n||6))[ST.sub];if(X)x=`${CARRERAS[X.c].corto} · grupo ${ST.sub+1}:\n`+X.S.map((s,k)=>`${X.de+k+1}. ${fullName(s)}`).join('\n')}
+    if(p.t==='lista'&&p.k)x=pv(p.k)||(p.opcional?'(sin lista cargada)':'⚠ Falta cargar la lista');
+    if(p.t==='menciones'){const m=p.lista[ST.sub];if(m)x=`${m.t.toUpperCase()}\n${m.d}\n\n`+m.p.map(q=>'• '+q[1]).join('\n')+`\n\nEntrega: ${m.e}`}
+    if(p.t==='discurso')x=p.fijo?'Habla: '+p.fijo:pv(p.quien)?'Lee: '+pv(p.quien):'⚠ Falta cargar quién lee';
     if(p.t==='autoridades')x=pv('autoridades')||'⚠ Falta cargar las autoridades';
-    if(p.t==='banderas'&&p.modo==='ingreso')x='Bandera Nacional: '+(pv('b'+ST.act+'_nac')||'⚠ falta')+'\nBandera Provincial: '+(pv('b'+ST.act+'_prov')||'⚠ falta');
+    if(p.t==='banderas'&&p.modo==='ingreso')x='1.º Bandera Provincial: '+(pv('b'+ST.act+'_prov')||'⚠ falta')+'\n2.º Bandera Nacional: '+(pv('b'+ST.act+'_nac')||'⚠ falta');
     if(p.t==='cambio')x=`NACIONAL\nSalen: ${pv('cam_nac_sal')||'⚠ falta'}\nEntran: ${pv('cam_nac_ent')||'⚠ falta'}\n\nPROVINCIAL\nSalen: ${pv('cam_prov_sal')||'⚠ falta'}\nEntran: ${pv('cam_prov_ent')||'⚠ falta'}`;
-    if(p.t==='menciones')x=pv('men'+ST.act)||'Sin menciones cargadas'}
+}
   r.innerHTML=`<div class="k">${A.nombre} · ${A.hora} h · paso ${i+1} de ${A.pasos.length}${ST.view==='act'?' (sin abrir)':''}</div><h1>${esc(p.titulo)}${p.c?' — '+esc(CARRERAS[p.c].corto):''}</h1>
     <div class="g">${esc(glosaText(p))}</div>${x?`<div class="x">${esc(x)}</div>`:''}<div class="n">Siguiente: ${nx?esc(nx.titulo)+(nx.c?' — '+esc(CARRERAS[nx.c].corto):''):'fin del acto'}</div>`}
 
