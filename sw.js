@@ -1,6 +1,6 @@
 /* Guarda el programa en la compu para que funcione sin internet.
    Al subir una versión nueva, cambiá el número de VERSION. */
-const VERSION = 'acto-rfa-v8';
+const VERSION = 'acto-rfa-v9';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
