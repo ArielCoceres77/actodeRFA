@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0A1F17">
+<link rel="manifest" href="control.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>Copiloto · Acto Académico 2026 RFA</title>
 <style>
 :root{--o:#C9A227;--o2:#E9C860;--c:#F4F1E8;--bg:#0A1F17;--p:#123528;--p2:#0d2a20}
@@ -73,6 +77,7 @@ ol .ok{color:#8fd19e}
   <div class="card" id="gl" hidden></div>
   <details id="det" open><summary>Todos los pasos</summary><ol id="steps"></ol></details>
   <div class="foot"><button data-c="qr">Mostrar/ocultar QR</button><button data-c="manual">Pasar a modo manual</button></div>
+  <div class="foot" style="grid-template-columns:1fr"><button id="inst" hidden>⬇ Instalar esta app en el celular</button></div>
 </div>
 <div id="wait">Esperando la pantalla del acto…</div>
 
@@ -88,7 +93,8 @@ ol .ok{color:#8fd19e}
 <script>
 (()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let host=(location.hash||'').slice(1).trim(),peer=null,conn=null,S=null,retry=0,lastSteps='';
+let host=(location.hash||'').slice(1).trim();try{if(host)localStorage.setItem('copiHost',host);else host=localStorage.getItem('copiHost')||''}catch(e){}
+let peer=null,conn=null,S=null,retry=0,lastSteps='';
 const st=(t,ok)=>{$('#st').textContent=t;$('#st').classList.toggle('ok',!!ok)};
 function send(o){if(conn&&conn.open){conn.send(JSON.stringify(o));try{navigator.vibrate&&navigator.vibrate(18)}catch(e){}}else st('Sin conexión')}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
@@ -133,12 +139,18 @@ function openConn(){try{conn&&conn.close()}catch(e){}
   conn.on('close',()=>{st('Reconectando…');later()});
   conn.on('error',()=>{st('Reconectando…');later()})}
 let lt=0;function later(){clearTimeout(lt);lt=setTimeout(()=>{if(!conn||!conn.open)connect()},Math.min(8000,1500*(++retry)))}
-$('#go').onclick=()=>{const v=$('#code').value.trim().toLowerCase();if(v.length<4)return;host='rfa26-'+v;location.hash=host;$('#join').style.display='none';$('#wait').hidden=false;connect()};
+$('#go').onclick=()=>{const v=$('#code').value.trim().toLowerCase();if(v.length<4)return;host='rfa26-'+v;location.hash=host;try{localStorage.setItem('copiHost',host)}catch(e){}$('#join').style.display='none';$('#wait').hidden=false;connect()};
 addEventListener('online',()=>{if(!conn||!conn.open)connect()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){wl();if(!conn||!conn.open)connect()}});
 /* pantalla del celular siempre encendida */
 let lock=null;async function wl(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch(e){}}
 document.addEventListener('click',wl,{once:true});wl();
+/* instalación */
+let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('#inst').hidden=false});
+$('#inst').onclick=async()=>{if(!IP)return;IP.prompt();try{await IP.userChoice}catch(e){}IP=null;$('#inst').hidden=true};
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+addEventListener('offline',()=>st('Sin internet'));
+if(!navigator.onLine){st('Sin internet');$('#wait').textContent='El celular no tiene internet. Sin internet no puede manejar la pantalla: seguí con el teclado o el puntero de la compu.'}
 connect();
 })();
 </script>

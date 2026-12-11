@@ -1,0 +1,17 @@
+{
+  "id": "./control.html",
+  "name": "Copiloto · Acto RFA 2026",
+  "short_name": "Copiloto RFA",
+  "description": "Control remoto del programa del Acto Académico 2026 del ISFD y T «República Federal de Alemania».",
+  "lang": "es-AR",
+  "start_url": "./control.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A1F17",
+  "theme_color": "#0A1F17",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
