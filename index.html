@@ -50,6 +50,16 @@ body.playing #fotos{opacity:0}
 #fotos .sl:not(.in) .tri div{transform:rotateY(calc(var(--ry) * -3)) translateZ(-500px)}
 #fotos::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 65% at 50% 45%,rgba(6,17,12,.55) 0%,rgba(6,17,12,.8) 70%,rgba(6,17,12,.93) 100%)}
 @keyframes kb{from{transform:scale(1.02) translate(-1%,0)}to{transform:scale(1.14) translate(1.5%,-1%)}}
+#fotos.viva::after{background:radial-gradient(ellipse 60% 55% at 50% 45%,rgba(6,17,12,.25) 0%,rgba(6,17,12,.5) 65%,rgba(6,17,12,.85) 100%)}
+#fotos.viva .ph,#fotos.viva .tri div{filter:saturate(1) brightness(.85)}
+body.subv #rail,body.subv .edge,body.subv #hud{display:none!important}
+body.subv #subm{left:0!important}
+#subm .cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;text-align:center;padding:4vh 6vw}
+#subm .bigt{font-family:var(--fd);font-weight:800;font-size:clamp(44px,6.4vw,120px);line-height:1;text-shadow:0 6px 30px rgba(0,0,0,.65)}
+#subm .hr{font-family:var(--fd);font-size:clamp(22px,2.4vw,44px);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+#subm .cs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+#subm .cs span{background:rgba(6,17,12,.72);border:1px solid var(--o);border-radius:999px;padding:9px 20px;font-weight:600;font-size:clamp(14px,1.2vw,22px);backdrop-filter:blur(4px)}
+#subm .lm{font-family:var(--fd);font-size:clamp(20px,2vw,36px);color:var(--o2);text-shadow:0 3px 14px rgba(0,0,0,.8)}
 #dust{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 #dust i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--o2);opacity:0;animation:up linear infinite;will-change:transform,opacity}
 @keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-105vh);opacity:0}}
@@ -330,11 +340,18 @@ body.playing .sb2{inset:0}
 #toast{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:80;background:#0d261c;border:1px solid var(--o);padding:10px 18px;border-radius:10px;display:none;font-size:14px}
 #toast.show{display:block}
 .fgif{width:220px;aspect-ratio:16/9;margin:0 auto;border-radius:6px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.45);border:1px solid rgba(201,162,39,.45)}
-.fgif video{display:block;width:100%;height:100%;object-fit:cover;animation:fpan2 19s ease-in-out infinite alternate}
-.vf.gif video.flaggif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;will-change:transform;animation:fpan 42s ease-in-out infinite}
-@keyframes fpan{0%{transform:scale(1.04) translate(0,0)}14%{transform:scale(1.32) translate(9%,4%)}28%{transform:scale(1.12) translate(-4%,-3%)}
- 42%{transform:scale(1.34) translate(-9%,3%)}56%{transform:scale(1.18) translate(5%,-5%)}70%{transform:scale(1.28) translate(2%,5%)}84%{transform:scale(1.08) translate(-6%,1%)}100%{transform:scale(1.04) translate(0,0)}}
-@keyframes fpan2{0%{transform:scale(1.05) translate(0,0)}33%{transform:scale(1.3) translate(6%,3%)}66%{transform:scale(1.15) translate(-6%,-3%)}100%{transform:scale(1.35) translate(-3%,4%)}}
+.fgif{perspective:600px}.fgif{position:relative;background:#a9c8e6}.fgif .mv{position:absolute;inset:-16%;animation:fpan2 14s ease-in-out infinite;transform-style:preserve-3d}.fgif video{display:block;width:100%;height:100%;object-fit:cover}
+.vf.gif{perspective:1300px;background:#a9c8e6}.vf.gif .mv{position:absolute;inset:-16%;transform-origin:50% 50%;will-change:transform;animation:fpan 30s ease-in-out infinite;transform-style:preserve-3d}.vf.gif video.flaggif{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes fpan{0%{transform:scale(1) translate(0,0) rotateY(0) rotateX(0)}
+ 12%{transform:scale(1.14) translate(5%,2%) rotateY(-9deg) rotateX(2deg)}
+ 25%{transform:scale(1.02) translate(-5%,-3%) rotateY(8deg) rotateX(-3deg)}
+ 37%{transform:scale(1.16) translate(-5%,3%) rotateY(10deg) rotateX(2deg)}
+ 50%{transform:scale(1) translate(5%,-3%) rotateY(-7deg) rotateX(-2deg)}
+ 62%{transform:scale(1.12) translate(2%,4%) rotateY(-10deg) rotateX(3deg)}
+ 75%{transform:scale(1.04) translate(-4%,-1%) rotateY(7deg) rotateX(-2deg)}
+ 87%{transform:scale(1.15) translate(4%,-2%) rotateY(-6deg) rotateX(2deg)}
+ 100%{transform:scale(1) translate(0,0) rotateY(0) rotateX(0)}}
+@keyframes fpan2{0%,100%{transform:scale(1) translate(0,0) rotateY(0)}25%{transform:scale(1.14) translate(5%,3%) rotateY(-11deg)}50%{transform:scale(1.03) translate(-5%,-3%) rotateY(10deg)}75%{transform:scale(1.12) translate(-3%,3%) rotateY(-7deg)}}
 .vf.gif{background:#000}
 .vf.gif .cap{position:absolute;left:0;right:0;bottom:0;padding:5vh 3vw 3vh;text-align:center;font-family:var(--fd);font-weight:700;font-size:clamp(22px,2.6vw,48px);
   background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.6);transition:opacity .6s}
@@ -406,6 +423,7 @@ body.copi:not(.idle){cursor:default}
   <div id="dots"></div>
 </section>
 
+<section class="view" id="subm"></section>
 <section class="view" id="scene"></section>
 
 <div id="glosa"><div class="lb">GLOSA · LOCUTOR/A</div><div id="glosaTxt"></div></div>
@@ -3171,7 +3189,7 @@ const swoosh=()=>tone([392,523.25],.9,.04),chime=()=>tone([784,1046.5,1318.5],1.
 
 
 /* ===== fondos: fotos de los egresados de cada acto, con transiciones 3D ===== */
-const FONDOS={"1": ["fondos/a1_01.jpg", "fondos/a1_02.jpg", "fondos/a1_03.jpg", "fondos/a1_04.jpg", "fondos/a1_05.jpg", "fondos/a1_06.jpg", "fondos/a1_07.jpg", "fondos/a1_08.jpg", "fondos/a1_09.jpg", "fondos/a1_10.jpg", "fondos/a1_11.jpg", "fondos/a1_12.jpg", "fondos/a1_13.jpg", "fondos/a1_14.jpg", "fondos/a1_15.jpg", "fondos/a1_16.jpg", "fondos/a1_17.jpg", "fondos/a1_18.jpg", "fondos/a1_19.jpg", "fondos/a1_20.jpg", "fondos/a1_21.jpg", "fondos/a1_22.jpg", "fondos/a1_23.jpg", "fondos/a1_24.jpg", "fondos/a1_25.jpg", "fondos/a1_26.jpg", "fondos/a1_27.jpg", "fondos/a1_28.jpg"], "2": ["fondos/a2_01.jpg", "fondos/a2_02.jpg", "fondos/a2_03.jpg", "fondos/a2_04.jpg", "fondos/a2_05.jpg", "fondos/a2_06.jpg", "fondos/a2_07.jpg", "fondos/a2_08.jpg", "fondos/a2_09.jpg", "fondos/a2_10.jpg", "fondos/a2_11.jpg", "fondos/a2_12.jpg", "fondos/a2_13.jpg", "fondos/a2_14.jpg", "fondos/a2_15.jpg", "fondos/a2_16.jpg", "fondos/a2_17.jpg", "fondos/a2_18.jpg", "fondos/a2_19.jpg", "fondos/a2_20.jpg", "fondos/a2_21.jpg", "fondos/a2_22.jpg", "fondos/a2_23.jpg", "fondos/a2_24.jpg", "fondos/a2_25.jpg", "fondos/a2_26.jpg", "fondos/a2_27.jpg", "fondos/a2_28.jpg", "fondos/a2_29.jpg", "fondos/a2_30.jpg", "fondos/a2_31.jpg", "fondos/a2_32.jpg", "fondos/a2_33.jpg", "fondos/a2_34.jpg"]};
+const FONDOS={"1": ["fondos/a1_01.jpg", "fondos/a1_02.jpg", "fondos/a1_03.jpg", "fondos/a1_04.jpg", "fondos/a1_05.jpg", "fondos/a1_06.jpg", "fondos/a1_07.jpg", "fondos/a1_08.jpg", "fondos/a1_09.jpg", "fondos/a1_10.jpg", "fondos/a1_11.jpg", "fondos/a1_12.jpg", "fondos/a1_13.jpg", "fondos/a1_14.jpg", "fondos/a1_15.jpg", "fondos/a1_16.jpg", "fondos/a1_17.jpg", "fondos/a1_18.jpg", "fondos/a1_19.jpg", "fondos/a1_20.jpg", "fondos/a1_21.jpg", "fondos/a1_22.jpg", "fondos/a1_23.jpg", "fondos/a1_24.jpg", "fondos/a1_25.jpg", "fondos/a1_26.jpg", "fondos/a1_27.jpg", "fondos/a1_28.jpg", "fondos/a1_29.jpg", "fondos/a1_30.jpg", "fondos/a1_31.jpg", "fondos/a1_32.jpg", "fondos/a1_33.jpg", "fondos/a1_34.jpg", "fondos/a1_35.jpg", "fondos/a1_36.jpg", "fondos/a1_37.jpg", "fondos/a1_38.jpg", "fondos/a1_39.jpg", "fondos/a1_40.jpg", "fondos/a1_41.jpg", "fondos/a1_42.jpg", "fondos/a1_43.jpg", "fondos/a1_44.jpg", "fondos/a1_45.jpg", "fondos/a1_46.jpg", "fondos/a1_47.jpg", "fondos/a1_48.jpg", "fondos/a1_49.jpg", "fondos/a1_50.jpg", "fondos/a1_51.jpg", "fondos/a1_52.jpg", "fondos/a1_53.jpg", "fondos/a1_54.jpg", "fondos/a1_55.jpg", "fondos/a1_56.jpg", "fondos/a1_57.jpg", "fondos/a1_58.jpg", "fondos/a1_59.jpg", "fondos/a1_60.jpg", "fondos/a1_61.jpg", "fondos/a1_62.jpg", "fondos/a1_63.jpg", "fondos/a1_64.jpg"], "2": ["fondos/a2_01.jpg", "fondos/a2_02.jpg", "fondos/a2_03.jpg", "fondos/a2_04.jpg", "fondos/a2_05.jpg", "fondos/a2_06.jpg", "fondos/a2_07.jpg", "fondos/a2_08.jpg", "fondos/a2_09.jpg", "fondos/a2_10.jpg", "fondos/a2_11.jpg", "fondos/a2_12.jpg", "fondos/a2_13.jpg", "fondos/a2_14.jpg", "fondos/a2_15.jpg", "fondos/a2_16.jpg", "fondos/a2_17.jpg", "fondos/a2_18.jpg", "fondos/a2_19.jpg", "fondos/a2_20.jpg", "fondos/a2_21.jpg", "fondos/a2_22.jpg", "fondos/a2_23.jpg", "fondos/a2_24.jpg", "fondos/a2_25.jpg", "fondos/a2_26.jpg", "fondos/a2_27.jpg", "fondos/a2_28.jpg", "fondos/a2_29.jpg", "fondos/a2_30.jpg", "fondos/a2_31.jpg", "fondos/a2_32.jpg", "fondos/a2_33.jpg", "fondos/a2_34.jpg", "fondos/a2_35.jpg", "fondos/a2_36.jpg", "fondos/a2_37.jpg", "fondos/a2_38.jpg", "fondos/a2_39.jpg", "fondos/a2_40.jpg", "fondos/a2_41.jpg", "fondos/a2_42.jpg", "fondos/a2_43.jpg", "fondos/a2_44.jpg", "fondos/a2_45.jpg", "fondos/a2_46.jpg", "fondos/a2_47.jpg", "fondos/a2_48.jpg", "fondos/a2_49.jpg", "fondos/a2_50.jpg", "fondos/a2_51.jpg", "fondos/a2_52.jpg", "fondos/a2_53.jpg", "fondos/a2_54.jpg", "fondos/a2_55.jpg", "fondos/a2_56.jpg", "fondos/a2_57.jpg", "fondos/a2_58.jpg", "fondos/a2_59.jpg", "fondos/a2_60.jpg", "fondos/a2_61.jpg", "fondos/a2_62.jpg", "fondos/a2_63.jpg", "fondos/a2_64.jpg", "fondos/a2_65.jpg", "fondos/a2_66.jpg", "fondos/a2_67.jpg", "fondos/a2_68.jpg", "fondos/a2_69.jpg", "fondos/a2_70.jpg", "fondos/a2_71.jpg", "fondos/a2_72.jpg", "fondos/a2_73.jpg", "fondos/a2_74.jpg", "fondos/a2_75.jpg", "fondos/a2_76.jpg", "fondos/a2_77.jpg", "fondos/a2_78.jpg", "fondos/a2_79.jpg", "fondos/a2_80.jpg", "fondos/a2_81.jpg"]};
 const FB={act:0,i:0,n:0,t:null,ok:{}};
 function fondoNext(){const L=FONDOS[FB.act];if(!L||!L.length)return;const box=$('#fotos');
   const take=()=>{for(let k=0;k<L.length;k++){const u=L[FB.i++%L.length];if(FB.ok[u]!==false)return u}return L[0]};
@@ -3181,7 +3199,7 @@ function fondoNext(){const L=FONDOS[FB.act];if(!L||!L.length)return;const box=$(
   sl.style.transform=`rotateY(${32*dir}deg) translateZ(-420px) translateX(${12*dir}vw)`;
   const old=[...box.querySelectorAll('.sl')];box.appendChild(sl);void sl.offsetWidth;
   requestAnimationFrame(()=>{sl.classList.add('in');old.forEach(o=>{o.classList.remove('in');o.classList.add('out');o.style.transform=`rotateY(${-32*dir}deg) translateZ(-420px) translateX(${-12*dir}vw)`;setTimeout(()=>o.remove(),2400)})})}
-function fondos(){const want=ST.view!=='menu'&&ST.act?ST.act:0,box=$('#fotos');
+function fondos(){const want=ST.view!=='menu'&&ST.act?ST.act:0,box=$('#fotos');box.classList.toggle('viva',ST.view==='subm');
   if(want===FB.act)return;FB.act=want;clearInterval(FB.t);
   if(!want){box.classList.remove('on');return}
   FB.i=0;FB.n=0;(FONDOS[want]||[]).forEach(u=>{if(FB.ok[u]===undefined){const im=new Image();im.onload=()=>FB.ok[u]=true;im.onerror=()=>FB.ok[u]=false;im.src=u}});
@@ -3193,12 +3211,12 @@ function show(id){
   const prev=$('.view.show');
   if(prev&&prev.id!==id){prev.classList.remove('show','enter');prev.classList.add('leave');setTimeout(()=>prev.classList.remove('leave'),450)}
   const v=$('#'+id);v.classList.add('show');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');
-  ST.view=id;$('#ctrl').hidden=id==='menu';document.body.classList.toggle('nav',id!=='menu');document.body.classList.remove('playing');stopAuto();bcast();fondos();
+  ST.view=id;$('#ctrl').hidden=id==='menu';document.body.classList.toggle('nav',id!=='menu');document.body.classList.toggle('subv',id==='subm');document.body.classList.remove('playing');stopAuto();bcast();fondos();
 }
 function renderMenu(){
   $('#acts').innerHTML=ACTOS.map(A=>`<button class="actbtn" data-a="${A.n}"><div class="num gold">${A.n===1?'I':'II'}</div>
     <div><div class="nm">${A.nombre}</div><div class="hr">${A.hora} h</div><div class="cs">${A.carreras.map(c=>esc(CARRERAS[c].corto)).join(' · ')}</div></div></button>`).join('');
-  $$('.actbtn').forEach(b=>b.onclick=()=>openAct(+b.dataset.a));
+  $$('.actbtn').forEach(b=>b.onclick=()=>openSub(+b.dataset.a));
 }
 function goMenu(){swoosh();sweep();show('menu');updLocutor()}
 
@@ -3214,6 +3232,18 @@ function renderRail(){
   const c=$('#rlist .cur')||$('#rlist .sel');c&&c.scrollIntoView({block:'nearest'});bcast();
 }
 $$('.ract button').forEach(b=>b.onclick=()=>{const v=$('#scene video');v&&v.pause();openAct(+b.dataset.a)});
+function openSub(n){
+  if(ST.act!==n)FB.act=-1;ST.act=n;const A=ACTOS[n-1];
+  $('#subm').innerHTML=`<div class="cv"><div class="up">${escudo3d('escudo','min(26vh,24vw)')}</div>
+    <div class="kick up" style="animation-delay:.1s">ISFD y T «República Federal de Alemania» · ${LUGAR}</div>
+    <div class="bigt gold up" style="animation-delay:.2s">${A.nombre}</div>
+    <div class="hr up" style="animation-delay:.3s">${A.fecha?A.fecha+' · ':''}${A.hora} h</div>
+    <div class="cs up" style="animation-delay:.4s">${A.carreras.map(c=>`<span>${esc(CARRERAS[c].corto)}</span>`).join('')}</div>
+    <div class="lm up" style="animation-delay:.5s">${LEMA}</div></div>`;
+  swoosh();sweep();show('subm');
+  $('#cInfo').textContent='SUBMENÚ · '+A.nombre.toUpperCase();$('#cBackT').textContent='Menú';$('#cStep').textContent='Comenzar el acto ⟶';$('#cAuto').style.display='none';
+  setGlosa({glosa:''});bcast();
+}
 function openAct(n){
   if(ST.act!==n)FB.act=-1;ST.act=n;const A=ACTOS[n-1];ST.sel=Math.min(store.get('sel'+n,0),A.pasos.length-1);
   $('#actKick').textContent=A.hora+' h · '+A.carreras.map(c=>CARRERAS[c].corto).join(' · ');
@@ -3250,6 +3280,7 @@ function openStep(i,atEnd){
 }
 function updSub(){$('#cInfo').textContent=ST.scene.label?ST.scene.label(ST.sub):`PASO ${ST.step+1}`;updLocutor();bcast()}
 function move(d){
+  if(ST.view==='subm'){if(d>0)openAct(ST.act);else goMenu();return}
   if(ST.view==='act'){selStep(ST.sel+d);return}
   if(ST.view!=='scene')return;const n=ST.sub+d;
   if(n<0){if(ST.step>0)openStep(ST.step-1,true);return}
@@ -3257,12 +3288,13 @@ function move(d){
   ST.sub=n;ST.scene.go&&ST.scene.go(n,d);updSub();
 }
 function nextStep(){
+  if(ST.view==='subm'){openAct(ST.act);return}
   if(ST.view==='act'){openStep(ST.sel);return}
   if(ST.view!=='scene')return;
   DONE[ST.act+'-'+ST.step]=1;store.set('done',DONE);
   ST.step<ACTOS[ST.act-1].pasos.length-1?openStep(ST.step+1):goMenu();
 }
-function back(){if(ST.view==='scene'){const v=$('#scene video');v&&v.pause();openAct(ST.act)}else if(ST.view==='act')goMenu()}
+function back(){if(ST.view==='scene'){const v=$('#scene video');v&&v.pause();openAct(ST.act)}else if(ST.view==='act')openSub(ST.act);else if(ST.view==='subm')goMenu()}
 function stopAuto(){if(ST.auto){clearInterval(ST.auto);ST.auto=null;bcast()}
   $('#cAuto').classList.remove('on');$('#cAuto').textContent='Auto'}
 function toggleAuto(){if(ST.auto){stopAuto();return}$('#cAuto').textContent='Pausa';ST.auto=setInterval(()=>{if(ST.sub<ST.subs-1)move(1);else stopAuto()},ST.scene.auto||4000);bcast()}
@@ -3285,10 +3317,10 @@ function grupos(p,el,C,n,kick){const G=enGrupos(p,n),tot=grupoAl(p).length;
         <b class="gold">${esc(s.ap)}</b><span>${esc(s.nb)}</span>${s.aus?'<span class="falta" style="margin-top:6px;opacity:.85">no se presenta · se nombra</span>':''}</div>`).join('')}</div>
       <div class="pips">${G.map((x,k)=>`<i data-k="${k}" title="${esc(CARRERAS[x.c].corto)} · grupo ${k+1}" class="${k===g?'on':''}"></i>`).join('')}</div>`;
       el.querySelectorAll('.pips i').forEach(b=>b.onclick=()=>jump(+b.dataset.k));setTimeout(chime,300)}}}
-const FG=k=>`<div class="fgif"><video src="${URLS[k]}" autoplay muted loop playsinline disablepictureinpicture></video></div>`;
+const FG=k=>`<div class="fgif"><div class="mv"><video src="${URLS[k]}" autoplay muted loop playsinline disablepictureinpicture></video></div></div>`;
 const SCN={
   portada(p,el){const A=ACTOS[ST.act-1];
-    el.innerHTML=`<div class="cover"><div class="logos up">${escudo3d('escudo','min(38vh,40vw)')}${A.n===1?escudo3d('iacut','min(30vh,30vw)',-3):''}</div>
+    el.innerHTML=`<div class="cover"><div class="logos up">${escudo3d('escudo','min(38vh,40vw)')}</div>
       <div class="kick up" style="animation-delay:.15s">ISFD y T «República Federal de Alemania» · ${LUGAR}</div>
       <h1 class="title gold up" style="animation-delay:.25s">Acto Académico 2026</h1>
       <div class="lema up" style="animation-delay:.35s">${LEMA} · ${A.nombre} · ${A.fecha?A.fecha+' · ':''}${A.hora} h</div>
@@ -3345,7 +3377,7 @@ const SCN={
         <div class="pips">${M.map((x,k)=>`<i data-k="${k}" title="${esc(x.t)}" class="${k===i?'on':''}"></i>`).join('')}</div>`;
         el.querySelectorAll('.pips i').forEach(b=>b.onclick=()=>jump(+b.dataset.k));setTimeout(chime,300)}}},
   video(p,el){const V=VIDEOS[p.v];
-    if(V.gif){el.innerHTML=head(p)+`<div class="sb2"><div class="vf has gif" id="vf"><video class="flaggif" src="${URLS[V.gif]}" autoplay muted loop playsinline disablepictureinpicture aria-label="${esc(V.titulo)}"></video><div class="cap">${esc(V.titulo)}</div></div></div>`;
+    if(V.gif){el.innerHTML=head(p)+`<div class="sb2"><div class="vf has gif" id="vf"><div class="mv"><video class="flaggif" src="${URLS[V.gif]}" autoplay muted loop playsinline disablepictureinpicture aria-label="${esc(V.titulo)}"></video></div><div class="cap">${esc(V.titulo)}</div></div></div>`;
       const vf=el.querySelector('#vf');vf.onclick=()=>document.body.classList.toggle('playing');
       return{label:()=>'ESPACIO = PANTALLA COMPLETA',play(){document.body.classList.toggle('playing');bcast()}}}
     el.innerHTML=head(p)+`<div class="sb2"><div class="vf" id="vf"><video id="vid" playsinline preload="auto"></video><div class="ph">
@@ -3434,7 +3466,7 @@ addEventListener('keydown',e=>{
   if(k==='f'||k==='F'){full();return}
   if((k==='m'||k==='M')&&COPI.on){exitCopi();return}
   if((k==='q'||k==='Q')&&COPI.on){$('#copiBox').classList.toggle('show');return}
-  if(ST.view==='menu'){if(k==='1'||k==='2')openAct(+k);return}
+  if(ST.view==='menu'){if(k==='1'||k==='2')openSub(+k);return}
   if(k==='ArrowRight'||k==='ArrowDown'){e.preventDefault();move(1)}
   else if(k==='ArrowLeft'||k==='ArrowUp'){e.preventDefault();move(-1)}
   else if(k===' '){e.preventDefault();ST.view==='scene'&&ST.scene.play?ST.scene.play():move(1)}
@@ -3540,10 +3572,11 @@ function copiCmd(d){if(!d||!d.c)return;const v=$('#scene video');
     case 'hello':break;
     case 'next':move(1);break;
     case 'prev':move(-1);break;
-    case 'nextStep':if(ST.view==='menu'){if(ST.act)openAct(ST.act)}else nextStep();break;
+    case 'nextStep':if(ST.view==='menu'){if(ST.act)openSub(ST.act)}else nextStep();break;
     case 'prevStep':if(ST.view==='scene'&&ST.step>0)openStep(ST.step-1);else if(ST.view==='act')move(-1);break;
     case 'open':if(d.a&&d.a!==ST.act){v&&v.pause();ST.act=d.a}stopAuto();v&&v.pause();if(ST.view==='menu'||d.a)openAct(ST.act);openStep(+d.i);break;
-    case 'act':v&&v.pause();openAct(+d.a);break;
+    case 'act':v&&v.pause();openSub(+d.a);break;
+    case 'steps':if(ST.act)openAct(ST.act);break;
     case 'menu':v&&v.pause();goMenu();break;
     case 'back':back();break;
     case 'play':if(ST.view==='scene'&&ST.scene.play)ST.scene.play();break;

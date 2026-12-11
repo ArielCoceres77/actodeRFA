@@ -67,7 +67,7 @@ ol .ok{color:#8fd19e}
 
 <div id="app" hidden>
   <div class="manual" id="manual">La pantalla está en <b>modo manual</b>. Igual podés manejarla desde acá.<br><button data-c="copi">Volver a modo copiloto</button></div>
-  <div class="acts"><button data-c="menu">Menú</button><button data-a="1">Acto I</button><button data-a="2">Acto II</button></div>
+  <div class="acts"><button data-c="menu">Menú</button><button data-a="1">Submenú Acto I</button><button data-a="2">Submenú Acto II</button></div>
   <div class="now"><div class="k" id="nk"></div><div class="t" id="nt">—</div><div class="s" id="ns"></div><div class="l" id="nl"></div><div class="nx" id="nn"></div></div>
   <div class="big"><button data-c="prev" aria-label="Anterior">◀</button><button class="nx" data-c="next" aria-label="Siguiente">▶</button></div>
   <div class="row"><button data-c="prevStep">⟵ Paso anterior</button><button class="hi" data-c="nextStep" id="bNS">Paso siguiente ⟶</button></div>
@@ -106,13 +106,13 @@ function render(s){S=s;$('#app').hidden=false;$('#wait').hidden=true;
     $('#ex').hidden=true;$('#gl').hidden=true;$('#steps').innerHTML='';$('#det').hidden=true;lastSteps='';return}
   $('#det').hidden=false;
   const A=s.acts[s.act-1];
-  $('#nk').textContent=`${A.nombre} · paso ${s.i+1} de ${s.n}${s.view==='act'?' · sin abrir':''}`;
-  $('#nt').textContent=s.title;$('#ns').textContent=s.sub||'';
-  $('#nl').textContent=s.view==='scene'?s.label:'Tocá ▶ o «Paso siguiente» para abrirlo';
+  $('#nk').textContent=s.view==='subm'?`${A.nombre} · SUBMENÚ`:`${A.nombre} · paso ${s.i+1} de ${s.n}${s.view==='act'?' · sin abrir':''}`;if(s.view==='subm'){$('#nt').textContent='Pantalla de espera';$('#ns').textContent=A.hora+' h';}else{
+  $('#nt').textContent=s.title;$('#ns').textContent=s.sub||'';}
+  $('#nl').textContent=s.view==='scene'?s.label:s.view==='subm'?'Submenú: pantalla de espera con fotos. Tocá ▶ para empezar el acto':'Tocá ▶ o «Paso siguiente» para abrirlo';
   $('#nn').textContent=s.next?'Después: '+s.next:'Último paso del acto';
-  $('#bNS').textContent=s.view==='act'?'Abrir este paso ⟶':s.i<s.n-1?'Paso siguiente ⟶':'Terminar ⟶';
+  $('#bNS').textContent=s.view==='subm'?'Comenzar el acto ⟶':s.view==='act'?'Abrir este paso ⟶':s.i<s.n-1?'Paso siguiente ⟶':'Terminar ⟶';
   $('#bPlay').disabled=!s.canPlay;$('#bAuto').disabled=!s.canAuto;$('#bAuto').classList.toggle('on',!!s.autoOn);$('#bAuto').textContent=s.autoOn?'Pausar auto':'Auto';
-  $('#bBack').disabled=s.view!=='scene';$('#bGl').classList.toggle('on',!!s.glosaOn);
+  $('#bBack').disabled=s.view==='menu';$('#bBack').textContent=s.view==='scene'?'⟵ Volver a los pasos':s.view==='act'?'⟵ Submenú':'⟵ Menú';$('#bGl').classList.toggle('on',!!s.glosaOn);
   $('#bPlay').textContent=s.playing?'⏸ Pausa':'⏯ Reproducir';
   $('#ex').hidden=!s.extra;$('#ex').innerHTML='<span class="h">PARA NOMBRAR</span>'+esc(s.extra);
   $('#gl').hidden=!s.glosa;$('#gl').innerHTML='<span class="h">GLOSA · LOCUTOR/A</span>'+esc(s.glosa);
