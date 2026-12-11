@@ -3281,6 +3281,7 @@ function openStep(i,atEnd){
 function updSub(){$('#cInfo').textContent=ST.scene.label?ST.scene.label(ST.sub):`PASO ${ST.step+1}`;updLocutor();bcast()}
 function move(d){
   if(ST.view==='subm'){if(d>0)openAct(ST.act);else goMenu();return}
+  if(ST.view==='scene'&&ST.scene.special){openStep(ST.step);return}
   if(ST.view==='act'){selStep(ST.sel+d);return}
   if(ST.view!=='scene')return;const n=ST.sub+d;
   if(n<0){if(ST.step>0)openStep(ST.step-1,true);return}
@@ -3289,12 +3290,13 @@ function move(d){
 }
 function nextStep(){
   if(ST.view==='subm'){openAct(ST.act);return}
+  if(ST.view==='scene'&&ST.scene.special){openStep(ST.step);return}
   if(ST.view==='act'){openStep(ST.sel);return}
   if(ST.view!=='scene')return;
   DONE[ST.act+'-'+ST.step]=1;store.set('done',DONE);
   ST.step<ACTOS[ST.act-1].pasos.length-1?openStep(ST.step+1):goMenu();
 }
-function back(){if(ST.view==='scene'){const v=$('#scene video');v&&v.pause();openAct(ST.act)}else if(ST.view==='act')openSub(ST.act);else if(ST.view==='subm')goMenu()}
+function back(){if(ST.view==='scene'&&ST.scene.special){openStep(ST.step);return}if(ST.view==='scene'){const v=$('#scene video');v&&v.pause();openAct(ST.act)}else if(ST.view==='act')openSub(ST.act);else if(ST.view==='subm')goMenu()}
 function stopAuto(){if(ST.auto){clearInterval(ST.auto);ST.auto=null;bcast()}
   $('#cAuto').classList.remove('on');$('#cAuto').textContent='Auto'}
 function toggleAuto(){if(ST.auto){stopAuto();return}$('#cAuto').textContent='Pausa';ST.auto=setInterval(()=>{if(ST.sub<ST.subs-1)move(1);else stopAuto()},ST.scene.auto||4000);bcast()}
@@ -3561,15 +3563,32 @@ function extraTxt(){if(ST.view!=='scene'||!ST.act)return '';const p=ACTOS[ST.act
   return x}
 function stateObj(){const o={mode:COPI.on?'copi':'manual',view:ST.view,act:ST.act,acts:ACTOS.map(A=>({n:A.n,nombre:A.nombre,hora:A.hora})),playing:document.body.classList.contains('playing'),glosaOn:GLOSA_ON};
   if(ST.act){const A=ACTOS[ST.act-1],i=ST.view==='scene'?ST.step:ST.sel,p=A.pasos[i],nx=A.pasos[i+1];
-    Object.assign(o,{i,n:A.pasos.length,title:p.titulo,sub:stepSub(p),label:$('#cInfo').textContent,glosa:glosaText(p),extra:extraTxt(),
+    Object.assign(o,{special:ST.view==='scene'&&!!ST.scene.special,i,n:A.pasos.length,title:ST.view==='scene'&&ST.scene.special?'Egresados elegidos':p.titulo,sub:stepSub(p),label:$('#cInfo').textContent,glosa:glosaText(p),extra:extraTxt(),
       next:nx?nx.titulo+(nx.c?' · '+CARRERAS[nx.c].corto:''):'',k:ST.sub,ks:ST.view==='scene'?ST.subs:1,canPlay:ST.view==='scene'&&!!ST.scene.play,canAuto:ST.view==='scene'&&!!ST.scene.auto,autoOn:!!ST.auto,
       steps:A.pasos.map((q,j)=>({t:q.titulo,c:q.c?CARRERAS[q.c].corto:'',d:!!DONE[ST.act+'-'+j]}))})}
   return o}
 function sendState(c){try{c.open&&c.send(JSON.stringify({type:'state',s:stateObj()}))}catch(e){}}
 let bcT=0;function bcast(){if(!COPI.conns.length)return;clearTimeout(bcT);bcT=setTimeout(()=>COPI.conns.forEach(sendState),60)}
+function egrList(c){c=c||COPI.conns;const A=ACTOS[(ST.act||1)-1];
+  const m={type:'egr',act:A.n,nombre:A.nombre,carreras:A.carreras.map(k=>({c:k,nombre:CARRERAS[k].corto,al:alumnos(k).map(s=>({k:s.k,n:fullName(s)}))}))};
+  (Array.isArray(c)?c:[c]).forEach(x=>{try{x.open&&x.send(JSON.stringify(m))}catch(e){}})}
+function showEgr(sel){if(!ST.act||!sel||!sel.length)return;const v=$('#scene video');v&&v.pause();stopAuto();
+  const A=ACTOS[ST.act-1],S=[],cs=[];
+  A.carreras.forEach(c=>{const al=alumnos(c),ks=new Set(sel.filter(x=>x.c===c).map(x=>x.k));const f=al.filter(s=>ks.has(s.k));if(f.length){S.push(...f);cs.push(CARRERAS[c].corto)}});
+  if(!S.length)return;
+  const prev=ST.view==='scene'?ST.step:ST.sel;if(ST.view!=='scene'){ST.step=prev}
+  const el=$('#scene');
+  el.innerHTML=`<div class="sh up"><div class="kick">${A.nombre} · Egresados</div><div class="title gold">${esc(cs.join(' · '))}</div><div class="sub">${S.length===1?'1 egresado/a':S.length+' egresados'}</div></div><div class="sb2" id="box"></div>`;
+  const box=el.querySelector('#box');
+  box.innerHTML=`<div class="wall">${S.map((s,k)=>`<div class="w up" style="animation-delay:${(k*.05).toFixed(2)}s">${pic(s)}<b class="gold">${esc(s.ap)}</b><span>${esc(s.nb)}</span></div>`).join('')}</div>`;
+  ST.scene={special:true,subs:1,label:()=>'EGRESADOS ELEGIDOS · '+S.length};ST.subs=1;ST.sub=0;
+  swoosh();sweep();show('scene');fitWall(box,S.length);setTimeout(chime,300);
+  $('#cBackT').textContent='Volver al paso';$('#cStep').textContent='Volver al paso ⟶';$('#cAuto').style.display='none';updSub();renderRail()}
 function copiCmd(d){if(!d||!d.c)return;const v=$('#scene video');
   switch(d.c){
     case 'hello':break;
+    case 'egrList':egrList();return;
+    case 'egr':if(COPI.on)showEgr(d.sel);break;
     case 'next':move(1);break;
     case 'prev':move(-1);break;
     case 'nextStep':if(ST.view==='menu'){if(ST.act)openSub(ST.act)}else nextStep();break;
